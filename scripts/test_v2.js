@@ -271,6 +271,29 @@ x2r.checks = recOpenItems(x2r).map(i => ({key: i.level + '|' + i.ref + '|' + i.s
 eq('recState پس از پذیرش با نام مجوزدهنده', recState(x2r).key, 'ok');
 eq('actionCount پس از پذیرش', actionCount(), 2);
 eq('پذیرش نام مجوزدهنده ذخیره شده', x2r.checks.every(c => c.accepted && c.by === 'نازنین راد' && !!c.at), true);
+/* گزارش هشدار/عدم انطباق — دامنهٔ پذیرفته‌شده و در انتظار، مستقل از صورت‌وضعیت/تسویه */
+const exA = exceptionRows({scope: 'accepted'});
+T('گزارش پذیرش‌ها: فقط سند x2', exA.length > 0 && exA.every(r => r.rec.id === 'x2'), exA.map(r => r.rec.id));
+T('گزارش پذیرش‌ها: همه با نام مجوزدهنده و تاریخ', exA.every(r => r.by === 'نازنین راد' && r.at && r.level === 'warn' && !r.isFail), exA.map(r => [r.level, r.by]));
+T('گزارش پذیرش‌ها: تاریخ عددی → شمسی', /^[۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2}$/.test(exA[0].at), exA[0].at);
+eq('normExcAt رشته فارسی', normExcAt('۱۴۰۵/۰۹/۰۸'), '۱۴۰۵/۰۹/۰۸');
+eq('normExcAt خالی', normExcAt(''), '');
+eq('گزارش پذیرش‌ها: سطح warn', exceptionRows({scope: 'accepted', level: 'warn'}).length, exA.length);
+eq('گزارش پذیرش‌ها: سطح fail خالی', exceptionRows({scope: 'accepted', level: 'fail'}).length, 0);
+const sA = exceptionSummary(exA);
+eq('جمع‌بندی: سند درگیر یک‌بار', sA.records, 1);
+eq('جمع‌بندی: مبلغ سند درگیر یک‌بار', sA.amount, 20000000);
+eq('جمع‌بندی: fail/warn', sA.fail + '/' + sA.warn, '0/' + exA.length);
+eq('جمع‌بندی: شمارش بر اساس پذیرنده', sA.byPerson['نازنین راد'], exA.length);
+T('جمع‌بندی: شمارش بر اساس مرجع', Object.keys(sA.byRef).length >= 2 && Object.values(sA.byRef).reduce((a, b) => a + b, 0) === exA.length, sA.byRef);
+eq('ranked: نزولی', ranked({a: 1, b: 3, c: 2})[0][0], 'b');
+eq('ranked: برش topN', ranked({a: 1, b: 3, c: 2}, 1).length, 1);
+const exP = exceptionRows({scope: 'pending'});
+T('گزارش در انتظار: شامل x1 و نه x2', exP.some(r => r.rec.id === 'x1') && !exP.some(r => r.rec.id === 'x2'), exP.map(r => r.rec.id));
+T('گزارش در انتظار: بدون نام پذیرنده و live', exP.length > 0 && exP.every(r => !r.by && r.live));
+T('گزارش: پیش‌نویس و مردود نمی‌آیند', !exP.concat(exA).some(r => r.rec.id === 'x3' || r.rec.id === 'x4'));
+T('گزارش: فیلتر تنخواه', exceptionRows({scope: 'pending', fundId: 'f2'}).length === 0 && exceptionRows({scope: 'pending', fundId: 'f1'}).length === exP.length);
+T('گزارش: مرتب‌شده نزولی تاریخ', exA.length < 2 || excDateKey(exA[0]) >= excDateKey(exA[1]));
 /* تنخواه موقت منقضی */
 S.funds[1].validTo = fmtJ(addDaysJ(today, -1));
 eq('تنخواه موقت منقضی', fundHealth('f2'), 'expired');

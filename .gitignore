@@ -2,3 +2,8 @@ skills/
 node_modules/
 .env
 tool-results/
+upload/
+ghsync/
+.zcode-site/
+site/
+download/
