@@ -12,13 +12,10 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
-  const isPart = url.pathname.includes('/parts/');
-  /* صفحه و بخش‌های برنامه: اول شبکه، در نبود شبکه از حافظه (به‌روز ماندن نسخه) */
-  if (isNav || isPart) {
+  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     e.respondWith(fetch(req).then(res => {
-      const cp = res.clone(); caches.open(VERSION).then(c => c.put(req, cp)); return res;
-    }).catch(() => caches.match(req).then(h => h || caches.match('./index.html'))));
+      const cp = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', cp)); return res;
+    }).catch(() => caches.match('./index.html')));
     return;
   }
   e.respondWith(caches.match(req).then(hit => {
