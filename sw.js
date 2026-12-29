@@ -1,5 +1,5 @@
 /* سامانه تنخواه‌گردان آتریاد — سرویس‌ورکر نصب و کار بدون شبکه */
-const VERSION = 'atteriad-v2-4';
+const VERSION = 'atteriad-v2-5';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', e => {
