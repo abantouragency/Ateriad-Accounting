@@ -294,6 +294,29 @@ T('گزارش در انتظار: بدون نام پذیرنده و live', exP.le
 T('گزارش: پیش‌نویس و مردود نمی‌آیند', !exP.concat(exA).some(r => r.rec.id === 'x3' || r.rec.id === 'x4'));
 T('گزارش: فیلتر تنخواه', exceptionRows({scope: 'pending', fundId: 'f2'}).length === 0 && exceptionRows({scope: 'pending', fundId: 'f1'}).length === exP.length);
 T('گزارش: مرتب‌شده نزولی تاریخ', exA.length < 2 || excDateKey(exA[0]) >= excDateKey(exA[1]));
+/* گروه‌بندی گزارش: هر فروشنده یک گروه؛ شرح مورد مشترک و بدون تکرار؛ سندها تفکیک */
+const gA = groupExceptionRows(exA);
+eq('گروه‌بندی: یک فروشنده → یک گروه', gA.length, 1);
+eq('گروه‌بندی: شمار سند/مورد', gA[0].docCount + '/' + gA[0].itemCount, '1/' + exA.length);
+eq('گروه‌بندی: شرح مورد یکتا به تعداد پیام‌های متمایز', gA[0].msgs.length, new Set(exA.map(r => r.level + '|' + r.ref + '|' + r.msg)).size);
+T('گروه‌بندی: نام فروشنده', gA[0].vendor === 'فروشگاه ابزار آریا');
+const gP = groupExceptionRows(exP);
+eq('گروه‌بندی در انتظار: یک گروه با یک سند', gP.length + '/' + gP[0].docCount, '1/1');
+const gAll = groupExceptionRows(exA.concat(exP));
+eq('گروه‌بندی: دو سند یک فروشنده در یک گروه', gAll.length + '/' + gAll[0].docCount + '/' + gAll[0].itemCount, '1/2/' + (exA.length + exP.length));
+eq('گروه‌بندی: مبلغ هر سند یک‌بار', gAll[0].amount, 20000000 + 1800000000);
+T('گروه‌بندی: پیام‌های گروه بی‌تکرار', new Set(gAll[0].msgs.map(m => m.level + '|' + m.ref + '|' + m.msg)).size === gAll[0].msgs.length, gAll[0].msgs.map(m => m.msg));
+T('گروه‌بندی: هر پیام با سطح و مرجع خودش', gAll[0].msgs.every(m => (m.isFail ? 'fail' : 'warn') === m.level && m.ref));
+const fakeRows = [
+  {vendor: 'فروشگاه الف', rec: {id: 'f1'}, amount: 10, isFail: true, level: 'fail', ref: 'ماده ۶', msg: 'بدون تصویر'},
+  {vendor: 'فروشگاه ب', rec: {id: 'f2'}, amount: 20, isFail: false, level: 'warn', ref: 'ماده ۵', msg: 'نقدی'},
+  {vendor: 'فروشگاه الف', rec: {id: 'f3'}, amount: 30, isFail: false, level: 'warn', ref: 'ماده ۵', msg: 'نقدی'},
+  {vendor: 'فروشگاه الف', rec: {id: 'f3'}, amount: 30, isFail: true, level: 'fail', ref: 'ماده ۶', msg: 'بدون تصویر'}
+];
+const gF = groupExceptionRows(fakeRows);
+eq('گروه‌بندی: دو فروشنده → دو گروه', gF.length, 2);
+eq('گروه‌بندی: ترتیب گروه‌ها = اولین ردیف', gF.map(g => g.vendor).join(','), 'فروشگاه الف,فروشگاه ب');
+eq('گروه‌بندی: سند تکراری در گروه، یک‌بار شمرده می‌شود', gF[0].docCount + '/' + gF[0].itemCount + '/' + gF[0].msgs.length + '/' + gF[0].amount, '2/3/2/40');
 /* تنخواه موقت منقضی */
 S.funds[1].validTo = fmtJ(addDaysJ(today, -1));
 eq('تنخواه موقت منقضی', fundHealth('f2'), 'expired');

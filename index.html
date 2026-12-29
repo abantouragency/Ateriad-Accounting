@@ -442,6 +442,15 @@ video{max-width:100%}
 .exc-rank .it .bar{grid-column:1/-1;height:6px}
 .exc-rank .bar>i{background:var(--accent)}
 .exc-rank .bar>i.fail{background:var(--fail)}
+/* جدول گروهی گزارش: هر فروشنده یک گروه با سلول مشترک «شرح مورد»؛ سندها در گروه تفکیک می‌شوند */
+.exc-tbl td{vertical-align:top}
+.exc-tbl tr.grp-first td{border-top:2px solid var(--line-2)}
+.exc-tbl tbody tr.grp-first:first-child td{border-top:0}
+.exc-tbl td.grp-v{background:var(--surface-2);min-width:150px}
+.exc-tbl td.grp-m{background:var(--brand-soft);font-size:13px;line-height:1.7;border-bottom:1px solid var(--brand-line)}
+.gm+.gm{margin-top:10px;padding-top:10px;border-top:1px dashed var(--brand-line)}
+.gm-it{display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap;margin-bottom:5px}
+.gm-it:last-child{margin-bottom:0}
 @media (max-width:900px){ .exc-sum{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .kpi[data-go]{cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
 .kpi[data-go]:hover{transform:translateY(-2px);box-shadow:var(--sh-2);border-color:var(--brand-line)}
@@ -1594,6 +1603,26 @@ function exceptionSummary(rows){
 function ranked(obj, topN){
   const arr=Object.keys(obj).map(k=>[k, obj[k]]).sort((a,b)=>b[1]-a[1]);
   return topN?arr.slice(0, topN):arr;
+}
+/* گروه‌بندی برای نمایش و چاپ: هر فروشنده یک گروه؛ در هر گروه هر سند یک ردیف با فهرست موارد خودش،
+   و «شرح مورد» بدون تکرار (پیام‌های یکتا) یک‌بار برای کل گروه (ستون مشترک). ترتیب گروه‌ها = ترتیب ردیف‌های ورودی. */
+function groupExceptionRows(rows){
+  const groups=[], gIdx={}, dIdx={};
+  rows.forEach(x=>{
+    const gk=normName(x.vendor)||'—';
+    let g=gIdx[gk];
+    if(!g){ g={key:gk, vendor:x.vendor||'—', docs:[], msgs:[], mset:{}, fail:0, warn:0, amount:0, itemCount:0, docCount:0}; gIdx[gk]=g; groups.push(g); }
+    const dk=gk+'|'+x.rec.id;
+    let d=dIdx[dk];
+    if(!d){ d={rec:x.rec, items:[], date:x.date, invoiceNo:x.invoiceNo, desc:x.desc, project:x.project, fund:x.fund, amount:x.amount, createdAt:x.createdAt}; dIdx[dk]=d; g.docs.push(d); g.amount+=x.amount; }
+    d.items.push(x);
+    g.itemCount++;
+    if(x.isFail) g.fail++; else g.warn++;
+    const mk=(x.level||'')+'|'+(x.ref||'')+'|'+(x.msg||'');
+    if(!g.mset[mk]){ g.mset[mk]=1; g.msgs.push({level:x.level, ref:x.ref||'', msg:x.msg||'', isFail:x.isFail}); }
+  });
+  groups.forEach(g=>{ g.docCount=g.docs.length; });
+  return groups;
 }
 
 /* ---------- گزارش ماهانه (پیوست ۵: تا سومین روز کاری ماه بعد) ---------- */
@@ -3581,17 +3610,38 @@ function excRankHTML(obj, barCls){
   return list.map(p=>'<div class="it"><b title="'+escapeHtml(p[0])+'">'+escapeHtml(p[0])+'</b><span class="num">'+faDigits(p[1])+'</span>'
     +'<div class="bar"><i class="'+(barCls||'')+'" style="width:'+Math.round(p[1]/max*100)+'%"></i></div></div>').join('');
 }
-function excRowHTML(x, i){
-  return '<tr data-open-rec="'+escapeHtml(x.rec.id)+'">'
-    +'<td class="nowrap num" style="font-weight:700">'+faDigits(i+1)+'</td>'
-    +'<td class="nowrap">'+faDigits(x.date||'—')+(x.invoiceNo?'<div class="cell-sub" dir="ltr" style="text-align:right">'+escapeHtml(x.invoiceNo)+'</div>':'')+'</td>'
-    +'<td style="min-width:160px"><div class="cell-main">'+escapeHtml(x.vendor||'—')+'</div><div class="cell-sub">'+escapeHtml(String(x.desc||'').slice(0,70))+(x.project?' • '+escapeHtml(x.project):'')+'</div></td>'
-    +'<td class="amt num" style="white-space:nowrap">'+fmtMoney(x.amount)+'</td>'
-    +'<td class="hide-m small">'+(x.fund?escapeHtml(x.fund.title):'—')+'</td>'
-    +'<td class="nowrap"><span class="pill '+(x.isFail?'p-fail':'p-warn')+'">'+(x.isFail?'عدم انطباق':'هشدار')+'</span><div class="cell-sub">'+escapeHtml(x.ref)+'</div></td>'
-    +'<td style="line-height:1.7">'+escapeHtml(x.msg)+(x.live?'':' <span class="pill p-gray" style="margin-inline-start:4px">مرتفع شده</span>')+'</td>'
-    +'<td class="hide-m nowrap">'+(x.by?'<b>'+escapeHtml(x.by)+'</b>'+(x.at?'<div class="cell-sub">تأیید: '+faDigits(x.at)+'</div>':''):'<span class="muted">—</span>')+'</td>'
-    +'</tr>';
+/* یک گروه (فروشنده) → ردیف‌های جدول: سلول فروشنده و «شرح مورد» با rowspan مشترک؛ هر سند یک ردیف با موارد خودش */
+function excItemsHTML(items, compact){
+  return items.map(it=>'<div class="gm-it"><span class="pill '+(it.isFail?'p-fail':'p-warn')+'">'+(it.isFail?'عدم انطباق':'هشدار')+'</span>'
+    +'<span class="small" style="font-weight:700">'+escapeHtml(it.ref)+'</span>'
+    +(compact?'':'<span class="small muted">'+faDigits(it.date||'')+'</span>')
+    +(it.live?'':'<span class="pill p-gray" title="این مورد در بازبینی کنونی سند تکرار نشده است">مرتفع</span>')+'</div>').join('');
+}
+function excAcceptorsText(items){
+  const out=[], seen={};
+  items.forEach(it=>{ if(!it.by) return; const k=it.by+'|'+it.at; if(seen[k]) return; seen[k]=1; out.push(it.by+(it.at?' — '+it.at:'')); });
+  return out.join('، ');
+}
+function excGroupRowsHTML(g, start){
+  const n=g.docs.length;
+  const vendorCell='<td rowspan="'+n+'" class="grp-v"><div class="cell-main">'+escapeHtml(g.vendor)+'</div>'
+    +'<div class="cell-sub">'+faDigits(n)+' سند • '+faDigits(g.itemCount)+' مورد'+(g.amount?' • '+faGroup(g.amount)+' ریال':'')+'</div></td>';
+  const msgCell='<td rowspan="'+n+'" class="grp-m">'+(g.msgs.map(m=>'<div class="gm"><span class="pill '+(m.isFail?'p-fail':'p-warn')+'">'+(m.isFail?'عدم انطباق':'هشدار')+'</span>'
+      +' <span class="small" style="font-weight:700;color:var(--ink-2)">'+escapeHtml(m.ref)+'</span><div>'+escapeHtml(m.msg)+'</div></div>').join('')||'—')+'</td>';
+  return g.docs.map((d,i)=>{
+    const first=i===0, acc=excAcceptorsText(d.items);
+    return '<tr data-open-rec="'+escapeHtml(d.rec.id)+'" class="'+(first?'grp-first':'grp-mid')+'">'
+      +'<td class="nowrap num" style="font-weight:700">'+faDigits(start+i)+'</td>'
+      +(first?vendorCell:'')
+      +'<td class="nowrap">'+faDigits(d.date||'—')+(d.invoiceNo?'<div class="cell-sub" dir="ltr" style="text-align:right">'+escapeHtml(d.invoiceNo)+'</div>':'')+'</td>'
+      +'<td style="min-width:160px"><div class="cell-main">'+escapeHtml(d.desc||'—')+'</div>'+(d.project?'<div class="cell-sub">'+escapeHtml(d.project)+'</div>':'')+'</td>'
+      +'<td class="amt num" data-num="1" style="white-space:nowrap">'+fmtMoney(d.amount)+'</td>'
+      +'<td class="hide-m small">'+(d.fund?escapeHtml(d.fund.title):'—')+'</td>'
+      +'<td>'+excItemsHTML(d.items, true)+'</td>'
+      +(first?msgCell:'')
+      +'<td class="hide-m nowrap">'+(acc?'<b>'+escapeHtml(acc)+'</b>':'<span class="muted">—</span>')+'</td>'
+      +'</tr>';
+  }).join('');
 }
 /* بدنه و پانویس جدول؛ در جست‌وجو فقط همین دو بخش تازه می‌شود */
 function excTableParts(){
@@ -3599,14 +3649,17 @@ function excTableParts(){
   const all=exceptionRows({scope, level:S.excLevel||'all', fundId:S.excFund||''});
   const rows=excRowsFiltered(), sum=exceptionSummary(rows);
   const filtered=!!(S.excQ||S.excFund||(S.excLevel&&S.excLevel!=='all'));
-  const body=rows.length?rows.map(excRowHTML).join(''):'<tr><td colspan="8">'+emptyBox('search',
+  let idx=0;
+  const body=rows.length?groupExceptionRows(rows).map(g=>{ const h=excGroupRowsHTML(g, idx+1); idx+=g.docs.length; return h; }).join('')
+    :'<tr><td colspan="9">'+emptyBox('search',
       all.length?'با این فیلتر موردی پیدا نشد':(scope==='pending'?'مورد پذیرش‌نشده‌ای نیست':'پذیرش ثبت‌شده‌ای نیست'),
       all.length?'متن جست‌وجو یا فیلترها را تغییر دهید.':(scope==='pending'?'همهٔ موارد باز انطباق رفع یا پذیرفته شده‌اند.':'هرگاه موردی با «تیک قبول» و نام شخص مجوزدهنده ثبت شود، با نام همان شخص اینجا درج می‌شود.'),
       filtered?'<button class="btn secondary" type="button" data-excclear="1">پاک‌کردن فیلترها</button>':'')+'</td></tr>';
-  const foot='<tr><td colspan="3">'+faDigits(rows.length)+' مورد از '+faDigits(sum.records)+' سند</td><td class="num">'+faGroup(sum.amount)+' ریال</td>'
-    +'<td colspan="4" class="small muted" style="font-weight:400">'+(sum.resolved?faDigits(sum.resolved)+' مورد مرتفع‌شده':'')+(scope==='pending'&&rows.length?' — برای پذیرش، ردیف را باز کنید':'')+'</td></tr>';
+  const foot='<tr><td colspan="3">'+faDigits(sum.records)+' سند • '+faDigits(rows.length)+' مورد</td><td class="num">'+faGroup(sum.amount)+' ریال</td>'
+    +'<td colspan="5" class="small muted" style="font-weight:400">'+(sum.resolved?faDigits(sum.resolved)+' مورد مرتفع‌شده':'')+(scope==='pending'&&rows.length?' — برای پذیرش، ردیف را باز کنید':'')+'</td></tr>';
   return {body, foot, rows, all};
 }
+
 function refreshExcTable(){
   const t=excTableParts(); const b=$('excBody'), f=$('excFoot');
   if(b) b.innerHTML=t.body; if(f) f.innerHTML=t.foot;
@@ -3637,7 +3690,7 @@ function renderExceptions(view){
       +'<div class="inp-wrap" style="max-width:340px;flex:1;min-width:220px;margin-inline-start:auto"><span class="unit" style="color:var(--muted)">'+ic('search',16)+'</span>'
       +'<input class="inp" id="excQ" placeholder="جست‌وجو: نام پذیرنده، فروشنده، شرح، مرجع…" value="'+escapeHtml(S.excQ||'')+'" autocomplete="off" style="padding-inline-start:44px"></div></div>'
     +'<div class="card"><div class="card-h"><h3>'+ic('listcheck',18)+'فهرست موارد '+(scope==='pending'?'باز':'پذیرفته‌شده')+'</h3><span class="sub">'+excScopeText(scope)+' • '+excLevelText()+'</span></div><div class="card-b tight">'
-      +'<div class="tbl-wrap"><table class="tbl" style="width:100%"><thead><tr><th>ردیف</th><th>تاریخ / سند</th><th>فروشنده و شرح</th><th>مبلغ سند</th><th class="hide-m">تنخواه</th><th>سطح / مرجع</th><th>شرح مورد</th><th class="hide-m">نام پذیرنده / تاریخ</th></tr></thead>'
+      +'<div class="tbl-wrap"><table class="tbl exc-tbl" style="width:100%"><thead><tr><th>ردیف</th><th>فروشنده</th><th>تاریخ / سند</th><th>شرح هزینه</th><th>مبلغ سند</th><th class="hide-m">تنخواه</th><th>موارد این سند</th><th>شرح مورد (بدون تکرار)</th><th class="hide-m">پذیرنده / تاریخ</th></tr></thead>'
       +'<tbody id="excBody">'+t.body+'</tbody><tfoot id="excFoot">'+t.foot+'</tfoot></table></div></div></div>'
     +'<div class="grid g-3" style="margin-top:16px;align-items:start">'
       +'<div class="card"><div class="card-h"><h3>'+ic('scale',18)+'بر اساس مرجع آیین‌نامه</h3><span class="sub">کدام ماده بیشتر '+(scope==='pending'?'باز':'پذیرفته')+' است</span></div><div class="card-b"><div class="exc-rank">'+excRankHTML(sum.byRef, scope==='pending'?'fail':'')+'</div></div></div>'
@@ -3682,17 +3735,34 @@ function buildExceptionSheet(rows, scope){
   const info=[['دامنهٔ گزارش', excScopeText(scope)], ['تعداد موارد', faDigits(rows.length)], ['عدم انطباق / هشدار', faDigits(sum.fail)+' / '+faDigits(sum.warn)],
     ['سندهای درگیر', faDigits(sum.records)], ['مبلغ سندهای درگیر', faGroup(sum.amount)+' ریال'], ['موارد مرتفع‌شده', faDigits(sum.resolved)],
     ['تنخواه', S.excFund?((fundById(S.excFund)||{}).title||'—'):'همهٔ تنخواه‌ها'], ['سطح', excLevelText()], ['تاریخ تنظیم', fmtJfa(todayJ())]];
-  const body=rows.map((x,i)=>'<tr><td>'+faDigits(i+1)+'</td><td>'+faDigits(x.date||'')+(x.invoiceNo?'<br>'+escapeHtml(x.invoiceNo):'')+'</td>'
-    +'<td>'+escapeHtml(x.vendor||'')+' — '+escapeHtml(String(x.desc||'').slice(0,60))+'</td><td>'+escapeHtml(x.fund?x.fund.title:'')+'</td>'
-    +'<td style="text-align:left">'+faGroup(x.amount)+'</td><td>'+(x.isFail?'عدم انطباق':'هشدار')+'<br>'+escapeHtml(x.ref)+'</td>'
-    +'<td>'+escapeHtml(x.msg)+(x.live?'':'<br><i>مرتفع شده</i>')+'</td><td class="acc">'+escapeHtml(x.by||'—')+(x.at?'<br>'+faDigits(x.at):'')+'</td></tr>').join('');
+  let ri=0;
+  const body=groupExceptionRows(rows).map(g=>{
+    const n=g.docs.length;
+    const vCell='<td rowspan="'+n+'" style="background:#f3f3f3;font-weight:700">'+escapeHtml(g.vendor)
+      +'<br><span style="font-size:9pt">'+faDigits(n)+' سند • '+faDigits(g.itemCount)+' مورد • '+faGroup(g.amount)+' ریال</span></td>';
+    const mCell='<td rowspan="'+n+'" style="background:#f3f3f3">'+(g.msgs.map(m=>'<div style="margin-bottom:4px"><b>'+(m.isFail?'عدم انطباق':'هشدار')+' — '+escapeHtml(m.ref)+'</b><br>'+escapeHtml(m.msg)+'</div>').join('')||'—')+'</td>';
+    return g.docs.map((d,i)=>{
+      const num=++ri, seen={}, accs=[];
+      d.items.forEach(it=>{ if(it.by&&!seen[it.by+'|'+it.at]){ seen[it.by+'|'+it.at]=1; accs.push(it); } });
+      return '<tr'+(i===0?' style="border-top:1.5px solid #000"':'')+'>'
+        +'<td>'+faDigits(num)+'</td>'
+        +(i===0?vCell:'')
+        +'<td>'+faDigits(d.date||'')+(d.invoiceNo?'<br>'+escapeHtml(d.invoiceNo):'')+'</td>'
+        +'<td>'+escapeHtml(String(d.desc||'').slice(0,60))+(d.project?'<br><span style="font-size:8.5pt;color:#333">'+escapeHtml(d.project)+'</span>':'')+'</td>'
+        +'<td>'+escapeHtml(d.fund?d.fund.title:'')+'</td>'
+        +'<td data-num="1" style="text-align:left">'+faGroup(d.amount)+'</td>'
+        +'<td>'+d.items.map(it=>(it.isFail?'عدم انطباق':'هشدار')+' — '+escapeHtml(it.ref)+(it.live?'':'<br><i>مرتفع شده</i>')).join('<br>')+'</td>'
+        +(i===0?mCell:'')
+        +'<td class="acc">'+(accs.length?accs.map(a=>escapeHtml(a.by)+(a.at?'<br>'+faDigits(a.at):'')).join('<br>'):'—')+'</td></tr>';
+    }).join('');
+  }).join('');
   const refRows=ranked(sum.byRef).map(p=>'<tr><td>'+escapeHtml(p[0])+'</td><td style="text-align:left">'+faDigits(p[1])+'</td></tr>').join('');
   const personRows=ranked(sum.byPerson).map(p=>'<tr><td>'+escapeHtml(p[0])+'</td><td style="text-align:left">'+faDigits(p[1])+'</td></tr>').join('');
   $('printArea').innerHTML='<div class="xr-frame">'
     +excBrandHead(scope==='pending'?'در انتظار پذیرش / رفع':'پذیرفته‌شده با تأیید', 'آیین‌نامه تنخواه‌گردان (مصوب ۱۴۰۵/۰۸/۱۳ هیئت‌مدیره)')
     +'<div class="xr-info">'+info.map(p=>'<div><b>'+p[0]+':</b> <span class="num">'+p[1]+'</span></div>').join('')+'</div>'
     +'<div class="xr-sum"><span>موارد: <b>'+faDigits(rows.length)+'</b></span><span>عدم انطباق: <b>'+faDigits(sum.fail)+'</b></span><span>هشدار: <b>'+faDigits(sum.warn)+'</b></span><span>سند درگیر: <b>'+faDigits(sum.records)+'</b></span><span>مرتفع‌شده: <b>'+faDigits(sum.resolved)+'</b></span></div>'
-    +'<div class="xr-title">فهرست موارد</div><table class="xr-table"><thead><tr><th style="width:4%">ردیف</th><th style="width:10%">تاریخ / سند</th><th style="width:24%">فروشنده و شرح هزینه</th><th style="width:10%">تنخواه</th><th style="width:10%">مبلغ سند (ریال)</th><th style="width:10%">سطح / مرجع</th><th style="width:22%">شرح مورد انطباق</th><th class="acc" style="width:10%">پذیرنده / تاریخ</th></tr></thead><tbody>'
+    +'<div class="xr-title">فهرست موارد — هر فروشنده یک گروه؛ شرح مورد بدون تکرار</div><table class="xr-table"><thead><tr><th style="width:4%">ردیف</th><th style="width:13%">فروشنده</th><th style="width:11%">تاریخ / سند</th><th style="width:20%">شرح هزینه</th><th style="width:9%">تنخواه</th><th style="width:10%">مبلغ سند (ریال)</th><th style="width:11%">موارد این سند</th><th style="width:14%">شرح مورد (ستون مشترک)</th><th class="acc" style="width:8%">پذیرنده / تاریخ</th></tr></thead><tbody>'
     +(body||'<tr><td colspan="8" style="text-align:center">موردی ثبت نشده است</td></tr>')+'</tbody></table>'
     +'<div class="xr-title">توزیع بر اساس مرجع آیین‌نامه</div><table class="xr-table"><thead><tr><th>مرجع</th><th style="width:15%">تعداد</th></tr></thead><tbody>'+(refRows||'<tr><td colspan="2">—</td></tr>')+'</tbody></table>'
     +(scope!=='pending'?'<div class="xr-title">توزیع بر اساس شخص مجوزدهنده</div><table class="xr-table"><thead><tr><th>نام</th><th style="width:15%">تعداد پذیرش</th></tr></thead><tbody>'+(personRows||'<tr><td colspan="2">—</td></tr>')+'</tbody></table>':'')
@@ -3724,9 +3794,20 @@ function exportException(kind){
   const fname=EXC_FNAME+stamp();
   const title='گزارش هشدار و عدم انطباق — '+excScopeText(scope)+' — '+fmtJfa(todayJ());
   if(kind==='csv'){
-    const head=['ردیف','تاریخ سند','شماره سند','فروشنده','شرح هزینه','پروژه','تنخواه','مبلغ سند (ریال)','سطح','مرجع آیین‌نامه','شرح مورد','نام پذیرنده','تاریخ پذیرش','وضعیت کنونی','درخواست‌کننده','تأییدکننده','شناسه سند در سامانه'];
-    const lines=[head.map(csvCell).join(',')].concat(rows.map((x,i)=>[i+1, x.date, x.invoiceNo, x.vendor, x.desc, x.project, x.fund?x.fund.title:'', x.amount,
-      x.isFail?'عدم انطباق':'هشدار', x.ref, x.msg, x.by, x.at, x.live?'برقرار':'مرتفع شده', x.requester, x.approver, x.rec.id].map(csvCell).join(',')));
+    const head=['ردیف','فروشنده','تاریخ سند','شماره سند','شرح هزینه','پروژه','تنخواه','مبلغ سند (ریال)','موارد این سند (سطح — مرجع)','شرح مورد (بدون تکرار)','نام پذیرنده','تاریخ پذیرش','وضعیت کنونی','درخواست‌کننده','تأییدکننده','شناسه سند در سامانه'];
+    const lines=[head.map(csvCell).join(',')]; let ri=0;
+    groupExceptionRows(rows).forEach(g=>{
+      g.docs.forEach((d,i)=>{
+        const first=i===0; ri++;
+        const seen={}, accs=[];
+        d.items.forEach(it=>{ if(it.by&&!seen[it.by+'|'+it.at]){ seen[it.by+'|'+it.at]=1; accs.push(it); } });
+        lines.push([ri, first?g.vendor:'', d.date, d.invoiceNo, d.desc, d.project, d.fund?d.fund.title:'', d.amount,
+          d.items.map(it=>(it.isFail?'عدم انطباق':'هشدار')+' — '+it.ref).join(' | '),
+          first?g.msgs.map(m=>m.msg+' ('+m.ref+')').join(' | '):'',
+          accs.map(x=>x.by).join('، '), accs.map(x=>x.at).join('، '),
+          d.items.every(it=>it.live)?'برقرار':'شامل مورد مرتفع‌شده', d.rec.pay.requester, d.rec.pay.approver, d.rec.id].map(csvCell).join(','));
+      });
+    });
     downloadFile(fname+'.csv', lines.join('\r\n'), 'text/csv');
     toast(faDigits(rows.length)+' مورد به فایل CSV منتقل شد.','ok'); return;
   }
@@ -3747,7 +3828,7 @@ function exportException(kind){
       out+='<tr>';
       tr.querySelectorAll('td').forEach((td,ix)=>{
         const s=td.textContent.replace(/\u00a0/g,' ').trim();
-        if(ix===4&&isNum(s)){ const n=Number(en(s).replace(/[٬,\s]| ریال/g,'')); out+=isFinite(n)?('<td style="mso-number-format:0">'+n+'</td>'):('<td>'+escapeHtml(s)+'</td>'); }
+        if(td.dataset.num==='1'&&isNum(s)){ const n=Number(en(s).replace(/[٬,\s]| ریال/g,'')); out+=isFinite(n)?('<td style="mso-number-format:0">'+n+'</td>'):('<td>'+escapeHtml(s)+'</td>'); }
         else out+='<td>'+escapeHtml(s)+'</td>';
       });
       out+='</tr>';
