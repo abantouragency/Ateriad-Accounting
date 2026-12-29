@@ -386,27 +386,44 @@ video{max-width:100%}
 .ps-frame{border:2.5px solid #000;padding:12px 14px;position:relative;page-break-inside:auto}
 .ps-frame:after{content:'';position:absolute;top:3px;bottom:3px;left:3px;right:3px;border:1px solid #000;pointer-events:none}
 
-/* ---------- گزارش هشدار/عدم انطباق — قالب چاپ مستقل از صورت‌وضعیت ---------- */
-.xr-frame{border:2px solid #000;padding:12px 14px;position:relative;page-break-inside:auto}
+/* ---------- گزارش هشدار/عدم انطباق — قالب چاپ مستقل از صورت‌وضعیت ----------
+   هر فروشنده: یک ردیف سرگروه (نام + شمار + شرح‌های یکتا) و زیر آن ردیف‌های تفکیک‌شدهٔ هر سند. */
+.xr-frame{border:2px solid #000;padding:12px 14px 10px;position:relative;page-break-inside:auto;color:#000;background:#fff}
 .xr-frame:before{content:'';position:absolute;top:0;bottom:0;inset-inline-start:0;width:5px;background:#000}
-.xr-head{display:flex;align-items:center;gap:12px;border-bottom:2.5px solid #000;padding:0 0 8px;margin:0 0 10px;padding-inline-start:6px}
+.xr-head{display:flex;align-items:center;gap:12px;border-bottom:2.5px solid #000;padding:0 0 8px;margin:0 0 10px;padding-inline-start:6px;page-break-after:avoid}
 .xr-head img{height:44px;max-width:130px;object-fit:contain}
 .xr-head .tx{flex:1;min-width:0}
 .xr-head h2{font-size:16px;font-weight:800;margin:0 0 2px}
 .xr-head p{margin:0;font-size:11px;color:#333}
 .xr-tag{border:1.5px solid #000;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:800;white-space:nowrap;align-self:flex-start}
-.xr-info{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;font-size:11.5px;margin:0 0 10px;margin-inline-start:6px}
+.xr-info{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 14px;font-size:11.5px;margin:0 0 12px;padding:8px 10px;background:#f4f4f4;border:1px solid #bbb;page-break-after:avoid}
+.xr-info div{min-width:0}
 .xr-info div b{font-weight:700}
-.xr-title{font-size:12.5px;font-weight:800;margin:10px 0 4px;margin-inline-start:6px}
-.xr-table{width:100%;border-collapse:collapse;font-size:10.5px;margin:0 0 10px;margin-inline-start:6px}
-.xr-table th,.xr-table td{border:1px solid #444;padding:4px 6px;text-align:right;vertical-align:top}
-.xr-table th{background:#e4e4e4}
-.xr-table th.acc,.xr-table td.acc{background:#f3f3f3}
-.xr-sum{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11px;margin:0 0 10px;margin-inline-start:6px}
-.xr-sum span b{font-weight:800}
-.xr-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0;margin-inline-start:6px;font-size:11px}
-.xr-sign div{border-top:1px solid #000;padding-top:4px;min-height:52px}
-.xr-note{font-size:10.5px;color:#333;border:1px dashed #666;padding:6px 8px;margin:12px 0 0;margin-inline-start:6px}
+.xr-info div span{font-weight:700}
+.xr-title{font-size:12.5px;font-weight:800;margin:12px 0 5px 6px;page-break-after:avoid}
+.xr-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10.5px;margin:0 0 8px 6px}
+.xr-table th,.xr-table td{border:1px solid #555;padding:4px 6px;text-align:right;vertical-align:top;overflow-wrap:anywhere}
+.xr-table th{background:#e4e4e4;font-size:10px;line-height:1.4}
+.xr-table th:first-child{white-space:nowrap}
+.xr-table td small{font-size:9px;color:#333;display:block;margin-top:2px}
+.xr-grp td{background:#efeadf;padding:7px 8px 6px;page-break-after:avoid}
+.xr-grp .gv{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;align-items:baseline;font-size:11px;font-weight:800}
+.xr-grp .gv span{font-weight:600;color:#333;font-size:10px}
+.xr-grp .gm{display:flex;gap:6px;align-items:flex-start;font-size:10px;line-height:1.6;margin-top:3px}
+.xr-grp .gm b{white-space:nowrap;font-weight:700}
+.xr-table tr.xr-doc:nth-child(even) td{background:#fafaf7}
+.xr-cont td{background:#f0ece2;color:#333;font-size:9.5px;font-style:italic;padding:3px 8px;page-break-after:avoid}
+.xr-dist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 8px 6px;page-break-inside:avoid}
+.xr-dist .xr-table{margin:0}
+.xr-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0 6px;font-size:11px;page-break-inside:avoid;page-break-before:avoid}
+.xr-note{font-size:10.5px;color:#333;border:1px dashed #666;padding:6px 8px;margin:12px 0 0 6px;page-break-inside:avoid}
+.xr-dist .xr-title{margin-top:0}
+/* صفحه‌های PDF: هر صفحه یک قاب با سربرگ، بدنه و پانویس (فقط در رندر jsPDF) */
+.xr-page{display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+.xr-page .xr-body{flex:1 1 auto;min-height:0}
+.xr-page .xr-body>*:first-child{margin-top:0}
+.xr-foot{margin-top:auto;padding-top:6px;border-top:1px solid #999;font-size:9.5px;color:#333;display:flex;justify-content:space-between;gap:10px;flex:0 0 auto}
+.xr-foot span:first-child{font-weight:700}
 @media print{
   @page{size:A4 portrait;margin:20mm 16mm 18mm 16mm}
   body{background:#fff;font-size:12px}
@@ -442,13 +459,18 @@ video{max-width:100%}
 .exc-rank .it .bar{grid-column:1/-1;height:6px}
 .exc-rank .bar>i{background:var(--accent)}
 .exc-rank .bar>i.fail{background:var(--fail)}
-/* جدول گروهی گزارش: هر فروشنده یک گروه با سلول مشترک «شرح مورد»؛ سندها در گروه تفکیک می‌شوند */
+/* جدول گروهی گزارش: هر فروشنده یک ردیف سرگروه (نام + شمار + شرح‌های یکتا) و زیر آن ردیف‌های تفکیک‌شدهٔ هر سند */
 .exc-tbl td{vertical-align:top}
-.exc-tbl tr.grp-first td{border-top:2px solid var(--line-2)}
-.exc-tbl tbody tr.grp-first:first-child td{border-top:0}
-.exc-tbl td.grp-v{background:var(--surface-2);min-width:150px}
-.exc-tbl td.grp-m{background:var(--brand-soft);font-size:13px;line-height:1.7;border-bottom:1px solid var(--brand-line)}
-.gm+.gm{margin-top:10px;padding-top:10px;border-top:1px dashed var(--brand-line)}
+.exc-tbl tbody tr.grp-h{cursor:default}
+.exc-tbl tr.grp-h td{background:var(--brand-soft);border-top:2px solid var(--line-2);padding:10px 14px 8px}
+.exc-tbl tbody tr.grp-h:first-child td{border-top:0}
+.exc-tbl tbody tr.grp-h:hover{background:transparent}
+.grp-top{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;align-items:baseline}
+.grp-msgs{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.gm{display:flex;gap:6px;align-items:flex-start;font-size:13px;line-height:1.7}
+.gm .pill{flex:0 0 auto}
+.gm b{white-space:nowrap;color:var(--ink-2)}
+.exc-tbl tr.grp-d td{padding-top:8px;padding-bottom:8px}
 .gm-it{display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap;margin-bottom:5px}
 .gm-it:last-child{margin-bottom:0}
 @media (max-width:900px){ .exc-sum{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -3551,31 +3573,138 @@ function exportSheet(kind){
   }
 }
 /* خروجی PDF واقعی: رندر #printArea با html2canvas + صفحه‌بندی A4 با jsPDF — مشترک برای صورت‌وضعیت و گزارش انطباق */
-async function printAreaToPdf(filename){
+/* =====================================================================
+   صفحه‌بندی واقعی برای PDF — به‌جای برش کورِ تصویر، هر صفحه جدا رندر می‌شود:
+   سربرگ در هر صفحه، تکرار سر جدول در ادامه‌ها، نشکستن ردیف‌ها و بلوک‌ها (امضا/یادداشت/توزیع)،
+   ردیف «ادامهٔ فروشنده» وقتی گروه از صفحه بعد ادامه می‌یابد، و پانویس «صفحه n از N».
+   ===================================================================== */
+const PDF_PAGE={w:688, h:1017, foot:30}; /* ۱۸۲×۲۶۹ میلی‌متر محتوای A4 (حاشیهٔ ۱۴) در ۹۶dpi */
+function sheetFlow(frame){
+  const head=frame.querySelector(':scope > .xr-head, :scope > .ps-head');
+  const items=[];
+  Array.from(frame.children).forEach(el=>{
+    if(el===head||el.classList.contains('ps-logo')) return;
+    if(el.tagName==='TABLE'){
+      const rows=el.tBodies&&el.tBodies[0]?Array.from(el.tBodies[0].rows):[];
+      items.push({type:'tableStart', el, table:el, keepNext:true});
+      rows.forEach(r=>items.push({type:'row', el:r, table:el, keepNext:r.classList.contains('xr-grp')||r.dataset.keepNext==='1', grp:r.dataset.grp||null}));
+      items.push({type:'tableEnd', el, table:el});
+    } else items.push({type:'block', el, keepNext:el.classList.contains('xr-title')||el.classList.contains('ps-title')});
+  });
+  return {head, items};
+}
+function planSheetPages(frameEl, pageH){
+  const cs=getComputedStyle(frameEl);
+  const chrome=(parseFloat(cs.paddingTop)||0)+(parseFloat(cs.paddingBottom)||0)+(parseFloat(cs.borderTopWidth)||0)+(parseFloat(cs.borderBottomWidth)||0);
+  const flow=sheetFlow(frameEl);
+  const mTop=el=>parseFloat(getComputedStyle(el).marginTop)||0, mBot=el=>parseFloat(getComputedStyle(el).marginBottom)||0;
+  const rectH=el=>el.getBoundingClientRect().height;
+  const headH=flow.head?rectH(flow.head)+mBot(flow.head):0;
+  const budget=pageH-chrome-headH-PDF_PAGE.foot-6; /* ۶px اطمینان برای هم‌پوشانی حاشیه‌ها */
+  flow.items.forEach(it=>{
+    if(it.type==='tableStart') it.h=(it.el.tHead?rectH(it.el.tHead):0)+mTop(it.el);
+    else if(it.type==='tableEnd') it.h=mBot(it.el);
+    else if(it.type==='row') it.h=rectH(it.el);
+    else it.h=rectH(it.el)+mTop(it.el)+mBot(it.el);
+  });
+  /* زنجیرهٔ «با بعدی بمان»: عنوان → سر جدول → ردیف سرگروه → نخستین ردیف سند */
+  const need=flow.items.map(()=>0);
+  for(let i=flow.items.length-1;i>=0;i--){ const it=flow.items[i]; need[i]=(it.h||0)+((it.keepNext&&i+1<flow.items.length)?need[i+1]:0); }
+  /* ارتفاع ردیف «ادامهٔ فروشنده» */
+  let contH=26;
+  try{
+    const t=frameEl.querySelector('table'); const grp=frameEl.querySelector('tr.xr-grp');
+    if(t&&grp){ const c=t.cloneNode(false); const tb=document.createElement('tbody'); const tr=document.createElement('tr'); tr.className='xr-cont'; tr.innerHTML='<td colspan="'+grp.cells.length+'">ادامهٔ فروشنده</td>'; tb.appendChild(tr); c.appendChild(tb); frameEl.appendChild(c); contH=rectH(tr)||contH; c.remove(); }
+  }catch(e){}
+  const pages=[]; let cur=null;
+  const openPage=()=>{ cur={items:[], h:0}; pages.push(cur); };
+  openPage();
+  let prevGrp=null;
+  const push=(it)=>{ cur.items.push(it); cur.h+=it.h||0; };
+  for(let i=0;i<flow.items.length;i++){
+    const it=flow.items[i];
+    if(it.type==='tableEnd'){ cur.h+=it.h||0; prevGrp=null; continue; }
+    if(cur.items.length && cur.h+need[i]>budget){
+      openPage();
+      if(it.type==='row'){
+        const th=it.table.tHead?rectH(it.table.tHead):0;
+        push({type:'thead', el:it.table, h:th+mTop(it.table)});
+        if(it.grp&&prevGrp===it.grp) push({type:'cont', el:it.table, grp:it.grp, h:contH});
+      }
+    }
+    if(it.type!=='row') prevGrp=null; else prevGrp=it.grp;
+    push(it);
+  }
+  return {pages, head:flow.head};
+}
+function renderPdfPage(pg, pageNo, total, frameEl, head, footer){
+  const frame=frameEl.cloneNode(false);
+  frame.classList.add('xr-page'); frame.style.height=PDF_PAGE.h+'px';
+  if(head) frame.appendChild(head.cloneNode(true));
+  const body=document.createElement('div'); body.className='xr-body'; frame.appendChild(body);
+  let openTable=null;
+  pg.items.forEach(it=>{
+    if(it.type==='thead'||it.type==='tableStart'){
+      openTable=it.el.cloneNode(false);
+      if(it.el.tHead) openTable.appendChild(it.el.tHead.cloneNode(true));
+      openTable.appendChild(document.createElement('tbody'));
+      body.appendChild(openTable); return;
+    }
+    if(it.type==='row'||it.type==='cont'){
+      if(!openTable){ openTable=it.el.cloneNode(false); openTable.appendChild(document.createElement('tbody')); body.appendChild(openTable); }
+      const tb=openTable.tBodies[0];
+      if(it.type==='cont'){ const tr=document.createElement('tr'); tr.className='xr-cont'; tr.innerHTML='<td colspan="'+((it.el.tHead&&it.el.tHead.rows[0])?it.el.tHead.rows[0].cells.length:6)+'">ادامهٔ «'+escapeHtml(it.grp)+'»</td>'; tb.appendChild(tr); return; }
+      tb.appendChild(it.el.cloneNode(true)); return;
+    }
+    if(it.type==='block') body.appendChild(it.el.cloneNode(true));
+  });
+  const foot=document.createElement('div'); foot.className='xr-foot';
+  foot.innerHTML='<span>صفحه '+faDigits(pageNo)+' از '+faDigits(total)+'</span><span>'+escapeHtml(footer||'')+'</span>';
+  frame.appendChild(foot);
+  return frame;
+}
+async function printAreaToPdf(filename, opts){
+  opts=opts||{};
   if(!window.html2canvas) await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
   if(!window.jspdf) await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
   const pa=document.getElementById('printArea');
-  const holder=document.createElement('div');
-  holder.style.cssText='position:fixed;top:0;left:-12000px;width:794px;background:#fff;direction:rtl';
-  holder.innerHTML=pa.innerHTML;
-  document.body.appendChild(holder);
-  let canvas;
-  try{ canvas=await window.html2canvas(holder, {scale:2, backgroundColor:'#ffffff'}); }
-  finally{ holder.remove(); }
+  const frame=pa&&pa.firstElementChild;
+  if(!frame) throw new Error('محتوای چاپ آماده نیست');
+  const W=PDF_PAGE.w, H=PDF_PAGE.h, SCALE=2;
+  /* ۱) اندازه‌گیری بلوک‌ها در قابی به عرض صفحه */
+  const meas=document.createElement('div');
+  meas.style.cssText='position:fixed;top:0;left:-12000px;width:'+W+'px;background:#fff;direction:rtl';
+  meas.appendChild(frame.cloneNode(true));
+  document.body.appendChild(meas);
+  let plan;
+  try{ plan=planSheetPages(meas.firstElementChild, H); } finally{ meas.remove(); }
+  /* ۲) رندر هر صفحه و افزودن به PDF (در حالت سرریز یک بلوک بزرگ، همان صفحه برش می‌خورد) */
   const J=window.jspdf.jsPDF||window.jspdf.default;
   const pdf=new J({orientation:'p', unit:'mm', format:'a4'});
-  const margin=14, iw=210-margin*2, pageH=297-margin*2;
-  const pxPerMm=canvas.width/iw;
-  const slicePx=Math.floor(pageH*pxPerMm);
-  let sy=0, page=0;
-  while(sy<canvas.height){
-    const sh=Math.min(slicePx, canvas.height-sy);
-    const c2=document.createElement('canvas'); c2.width=canvas.width; c2.height=Math.max(1,Math.round(sh));
-    const x2=c2.getContext('2d'); x2.fillStyle='#fff'; x2.fillRect(0,0,c2.width,c2.height);
-    x2.drawImage(canvas,0,sy,canvas.width,sh,0,0,c2.width,sh);
-    if(page>0) pdf.addPage();
-    pdf.addImage(c2.toDataURL('image/jpeg',0.92),'JPEG',margin,margin,iw,sh/pxPerMm);
-    sy+=sh; page++;
+  const margin=14, iw=182;
+  let page=0;
+  for(const pg of plan.pages){
+    const holder=document.createElement('div');
+    holder.style.cssText='position:fixed;top:0;left:-12000px;width:'+W+'px;background:#fff;direction:rtl';
+    const pageFrame=renderPdfPage(pg, page+1, plan.pages.length, frame, plan.head, opts.footer);
+    holder.appendChild(pageFrame);
+    document.body.appendChild(holder);
+    /* اگر بلوکی بزرگ‌تر از صفحه بود، قاب بدون ارتفاع ثابت رندر می‌شود و در ادامه برش می‌خورد */
+    const bodyEl=pageFrame.querySelector('.xr-body');
+    if(bodyEl&&bodyEl.scrollHeight>bodyEl.clientHeight+2){ pageFrame.style.height='auto'; pageFrame.style.overflow='visible'; pageFrame.style.minHeight=H+'px'; }
+    let canvas;
+    try{ canvas=await window.html2canvas(holder, {scale:SCALE, backgroundColor:'#ffffff'}); } finally{ holder.remove(); }
+    const pxPerMm=canvas.width/iw, slicePx=Math.floor(H*SCALE);
+    let sy=0;
+    while(sy<canvas.height){
+      const sh=Math.min(slicePx, canvas.height-sy);
+      const c2=document.createElement('canvas'); c2.width=canvas.width; c2.height=Math.max(1,Math.round(sh));
+      const x2=c2.getContext('2d'); x2.fillStyle='#fff'; x2.fillRect(0,0,c2.width,c2.height);
+      x2.drawImage(canvas,0,sy,canvas.width,sh,0,0,c2.width,sh);
+      if(page>0) pdf.addPage();
+      pdf.addImage(c2.toDataURL('image/jpeg',0.92),'JPEG',margin,margin,iw,sh/pxPerMm);
+      sy+=sh; page++;
+    }
   }
   pdf.save(filename);
 }
@@ -3584,7 +3713,7 @@ async function exportSheetPDF(){
   buildSheet(LAST_SHEET);
   toast('در حال ساخت فایل PDF…','info');
   try{
-    await printAreaToPdf('ateriad-sooratvaziat-'+stamp()+'.pdf');
+    await printAreaToPdf('ateriad-sooratvaziat-'+stamp()+'.pdf', {footer:'صورت‌وضعیت و تسویه تنخواه — پیوست شمارهٔ ۲ • تنظیم '+fmtJfa(todayJ())});
     toast('فایل PDF ساخته و دانلود شد.','ok');
   }catch(err){
     toast('ساخت PDF ناموفق بود ('+escapeHtml(err.message||String(err))+')؛ از دکمهٔ چاپ، مقصد را «Save as PDF» انتخاب کنید.','warn',6000);
@@ -3622,26 +3751,23 @@ function excAcceptorsText(items){
   items.forEach(it=>{ if(!it.by) return; const k=it.by+'|'+it.at; if(seen[k]) return; seen[k]=1; out.push(it.by+(it.at?' — '+it.at:'')); });
   return out.join('، ');
 }
+/* یک گروه (فروشنده): ردیف سرگروه با نام، شمار و شرح‌های یکتا (بدون تکرار) + ردیف‌های تفکیک‌شدهٔ هر سند */
 function excGroupRowsHTML(g, start){
-  const n=g.docs.length;
-  const vendorCell='<td rowspan="'+n+'" class="grp-v"><div class="cell-main">'+escapeHtml(g.vendor)+'</div>'
-    +'<div class="cell-sub">'+faDigits(n)+' سند • '+faDigits(g.itemCount)+' مورد'+(g.amount?' • '+faGroup(g.amount)+' ریال':'')+'</div></td>';
-  const msgCell='<td rowspan="'+n+'" class="grp-m">'+(g.msgs.map(m=>'<div class="gm"><span class="pill '+(m.isFail?'p-fail':'p-warn')+'">'+(m.isFail?'عدم انطباق':'هشدار')+'</span>'
-      +' <span class="small" style="font-weight:700;color:var(--ink-2)">'+escapeHtml(m.ref)+'</span><div>'+escapeHtml(m.msg)+'</div></div>').join('')||'—')+'</td>';
-  return g.docs.map((d,i)=>{
-    const first=i===0, acc=excAcceptorsText(d.items);
-    return '<tr data-open-rec="'+escapeHtml(d.rec.id)+'" class="'+(first?'grp-first':'grp-mid')+'">'
+  const head='<tr class="grp-h"><td colspan="6"><div class="grp-top"><div class="cell-main">'+escapeHtml(g.vendor)+'</div>'
+    +'<div class="cell-sub">'+faDigits(g.docCount)+' سند • '+faDigits(g.itemCount)+' مورد'+(g.amount?' • جمع '+faGroup(g.amount)+' ریال':'')+'</div></div>'
+    +'<div class="grp-msgs">'+(g.msgs.map(m=>'<div class="gm"><span class="pill '+(m.isFail?'p-fail':'p-warn')+'">'+(m.isFail?'عدم انطباق':'هشدار')+'</span><b>'+escapeHtml(m.ref)+'</b><span>'+escapeHtml(m.msg)+'</span></div>').join('')||'<span class="muted">—</span>')+'</div></td></tr>';
+  const docs=g.docs.map((d,i)=>{
+    const acc=excAcceptorsText(d.items);
+    return '<tr data-open-rec="'+escapeHtml(d.rec.id)+'" class="grp-d">'
       +'<td class="nowrap num" style="font-weight:700">'+faDigits(start+i)+'</td>'
-      +(first?vendorCell:'')
       +'<td class="nowrap">'+faDigits(d.date||'—')+(d.invoiceNo?'<div class="cell-sub" dir="ltr" style="text-align:right">'+escapeHtml(d.invoiceNo)+'</div>':'')+'</td>'
-      +'<td style="min-width:160px"><div class="cell-main">'+escapeHtml(d.desc||'—')+'</div>'+(d.project?'<div class="cell-sub">'+escapeHtml(d.project)+'</div>':'')+'</td>'
+      +'<td style="min-width:180px"><div class="cell-main">'+escapeHtml(d.desc||'—')+'</div><div class="cell-sub">'+(d.fund?escapeHtml(d.fund.title):'')+(d.project?(d.fund?' • ':'')+escapeHtml(d.project):'')+'</div></td>'
       +'<td class="amt num" data-num="1" style="white-space:nowrap">'+fmtMoney(d.amount)+'</td>'
-      +'<td class="hide-m small">'+(d.fund?escapeHtml(d.fund.title):'—')+'</td>'
       +'<td>'+excItemsHTML(d.items, true)+'</td>'
-      +(first?msgCell:'')
       +'<td class="hide-m nowrap">'+(acc?'<b>'+escapeHtml(acc)+'</b>':'<span class="muted">—</span>')+'</td>'
       +'</tr>';
   }).join('');
+  return head+docs;
 }
 /* بدنه و پانویس جدول؛ در جست‌وجو فقط همین دو بخش تازه می‌شود */
 function excTableParts(){
@@ -3651,12 +3777,12 @@ function excTableParts(){
   const filtered=!!(S.excQ||S.excFund||(S.excLevel&&S.excLevel!=='all'));
   let idx=0;
   const body=rows.length?groupExceptionRows(rows).map(g=>{ const h=excGroupRowsHTML(g, idx+1); idx+=g.docs.length; return h; }).join('')
-    :'<tr><td colspan="9">'+emptyBox('search',
+    :'<tr><td colspan="6">'+emptyBox('search',
       all.length?'با این فیلتر موردی پیدا نشد':(scope==='pending'?'مورد پذیرش‌نشده‌ای نیست':'پذیرش ثبت‌شده‌ای نیست'),
       all.length?'متن جست‌وجو یا فیلترها را تغییر دهید.':(scope==='pending'?'همهٔ موارد باز انطباق رفع یا پذیرفته شده‌اند.':'هرگاه موردی با «تیک قبول» و نام شخص مجوزدهنده ثبت شود، با نام همان شخص اینجا درج می‌شود.'),
       filtered?'<button class="btn secondary" type="button" data-excclear="1">پاک‌کردن فیلترها</button>':'')+'</td></tr>';
-  const foot='<tr><td colspan="3">'+faDigits(sum.records)+' سند • '+faDigits(rows.length)+' مورد</td><td class="num">'+faGroup(sum.amount)+' ریال</td>'
-    +'<td colspan="5" class="small muted" style="font-weight:400">'+(sum.resolved?faDigits(sum.resolved)+' مورد مرتفع‌شده':'')+(scope==='pending'&&rows.length?' — برای پذیرش، ردیف را باز کنید':'')+'</td></tr>';
+  const foot='<tr><td colspan="2">'+faDigits(sum.records)+' سند • '+faDigits(rows.length)+' مورد</td><td class="num">'+faGroup(sum.amount)+' ریال</td>'
+    +'<td colspan="3" class="small muted" style="font-weight:400">'+(sum.resolved?faDigits(sum.resolved)+' مورد مرتفع‌شده':'')+(scope==='pending'&&rows.length?' — برای پذیرش، ردیف را باز کنید':'')+'</td></tr>';
   return {body, foot, rows, all};
 }
 
@@ -3690,7 +3816,7 @@ function renderExceptions(view){
       +'<div class="inp-wrap" style="max-width:340px;flex:1;min-width:220px;margin-inline-start:auto"><span class="unit" style="color:var(--muted)">'+ic('search',16)+'</span>'
       +'<input class="inp" id="excQ" placeholder="جست‌وجو: نام پذیرنده، فروشنده، شرح، مرجع…" value="'+escapeHtml(S.excQ||'')+'" autocomplete="off" style="padding-inline-start:44px"></div></div>'
     +'<div class="card"><div class="card-h"><h3>'+ic('listcheck',18)+'فهرست موارد '+(scope==='pending'?'باز':'پذیرفته‌شده')+'</h3><span class="sub">'+excScopeText(scope)+' • '+excLevelText()+'</span></div><div class="card-b tight">'
-      +'<div class="tbl-wrap"><table class="tbl exc-tbl" style="width:100%"><thead><tr><th>ردیف</th><th>فروشنده</th><th>تاریخ / سند</th><th>شرح هزینه</th><th>مبلغ سند</th><th class="hide-m">تنخواه</th><th>موارد این سند</th><th>شرح مورد (بدون تکرار)</th><th class="hide-m">پذیرنده / تاریخ</th></tr></thead>'
+      +'<div class="tbl-wrap"><table class="tbl exc-tbl" style="width:100%"><thead><tr><th>ردیف</th><th>تاریخ / سند</th><th>شرح هزینه، تنخواه و پروژه</th><th>مبلغ سند</th><th>موارد این سند</th><th class="hide-m">پذیرنده / تاریخ تأیید</th></tr></thead>'
       +'<tbody id="excBody">'+t.body+'</tbody><tfoot id="excFoot">'+t.foot+'</tfoot></table></div></div></div>'
     +'<div class="grid g-3" style="margin-top:16px;align-items:start">'
       +'<div class="card"><div class="card-h"><h3>'+ic('scale',18)+'بر اساس مرجع آیین‌نامه</h3><span class="sub">کدام ماده بیشتر '+(scope==='pending'?'باز':'پذیرفته')+' است</span></div><div class="card-b"><div class="exc-rank">'+excRankHTML(sum.byRef, scope==='pending'?'fail':'')+'</div></div></div>'
@@ -3730,63 +3856,66 @@ function excBrandHead(tag, sub){
   const logo=(typeof ORG!=='undefined'&&ORG&&ORG.logo)?'<img src="'+ORG.logo+'" alt="">':'';
   return '<div class="xr-head">'+logo+'<div class="tx"><h2>'+escapeHtml(name)+'</h2><p>گزارش موارد هشدار و عدم انطباق — '+escapeHtml(sub)+'</p></div><span class="xr-tag">'+escapeHtml(tag)+'</span></div>';
 }
+/* ساخت برگهٔ گزارش: سربرگ، شبکهٔ مشخصات (۸ مورد)، جدول گروهی، توزیع‌ها، امضاها، یادداشت */
 function buildExceptionSheet(rows, scope){
-  const sum=exceptionSummary(rows);
-  const info=[['دامنهٔ گزارش', excScopeText(scope)], ['تعداد موارد', faDigits(rows.length)], ['عدم انطباق / هشدار', faDigits(sum.fail)+' / '+faDigits(sum.warn)],
-    ['سندهای درگیر', faDigits(sum.records)], ['مبلغ سندهای درگیر', faGroup(sum.amount)+' ریال'], ['موارد مرتفع‌شده', faDigits(sum.resolved)],
-    ['تنخواه', S.excFund?((fundById(S.excFund)||{}).title||'—'):'همهٔ تنخواه‌ها'], ['سطح', excLevelText()], ['تاریخ تنظیم', fmtJfa(todayJ())]];
+  const sum=exceptionSummary(rows), groups=groupExceptionRows(rows);
+  const info=[['دامنهٔ گزارش', excScopeText(scope)], ['سطح موارد', excLevelText()], ['تنخواه', S.excFund?((fundById(S.excFund)||{}).title||'—'):'همهٔ تنخواه‌ها'], ['تاریخ تنظیم', fmtJfa(todayJ())],
+    ['تعداد موارد', faDigits(rows.length)+' مورد از '+faDigits(sum.records)+' سند'], ['عدم انطباق / هشدار', faDigits(sum.fail)+' / '+faDigits(sum.warn)],
+    ['جمع مبلغ سندهای درگیر', faGroup(sum.amount)+' ریال'], ['موارد مرتفع‌شده', sum.resolved?faDigits(sum.resolved)+' مورد':'—']];
   let ri=0;
-  const body=groupExceptionRows(rows).map(g=>{
-    const n=g.docs.length;
-    const vCell='<td rowspan="'+n+'" style="background:#f3f3f3;font-weight:700">'+escapeHtml(g.vendor)
-      +'<br><span style="font-size:9pt">'+faDigits(n)+' سند • '+faDigits(g.itemCount)+' مورد • '+faGroup(g.amount)+' ریال</span></td>';
-    const mCell='<td rowspan="'+n+'" style="background:#f3f3f3">'+(g.msgs.map(m=>'<div style="margin-bottom:4px"><b>'+(m.isFail?'عدم انطباق':'هشدار')+' — '+escapeHtml(m.ref)+'</b><br>'+escapeHtml(m.msg)+'</div>').join('')||'—')+'</td>';
-    return g.docs.map((d,i)=>{
+  const body=groups.map(g=>{
+    const head='<tr class="xr-grp"><td colspan="6"><div class="gv">'+escapeHtml(g.vendor)+'<span>'+faDigits(g.docCount)+' سند • '+faDigits(g.itemCount)+' مورد • جمع '+faGroup(g.amount)+' ریال</span></div>'
+      +g.msgs.map(m=>'<div class="gm"><b>'+(m.isFail?'عدم انطباق':'هشدار')+' — '+escapeHtml(m.ref)+':</b><span>'+escapeHtml(m.msg)+'</span></div>').join('')+'</td></tr>';
+    const docs=g.docs.map(d=>{
       const num=++ri, seen={}, accs=[];
       d.items.forEach(it=>{ if(it.by&&!seen[it.by+'|'+it.at]){ seen[it.by+'|'+it.at]=1; accs.push(it); } });
-      return '<tr'+(i===0?' style="border-top:1.5px solid #000"':'')+'>'
-        +'<td>'+faDigits(num)+'</td>'
-        +(i===0?vCell:'')
+      return '<tr class="xr-doc" data-grp="'+escapeHtml(g.vendor)+'"><td>'+faDigits(num)+'</td>'
         +'<td>'+faDigits(d.date||'')+(d.invoiceNo?'<br>'+escapeHtml(d.invoiceNo):'')+'</td>'
-        +'<td>'+escapeHtml(String(d.desc||'').slice(0,60))+(d.project?'<br><span style="font-size:8.5pt;color:#333">'+escapeHtml(d.project)+'</span>':'')+'</td>'
-        +'<td>'+escapeHtml(d.fund?d.fund.title:'')+'</td>'
-        +'<td data-num="1" style="text-align:left">'+faGroup(d.amount)+'</td>'
-        +'<td>'+d.items.map(it=>(it.isFail?'عدم انطباق':'هشدار')+' — '+escapeHtml(it.ref)+(it.live?'':'<br><i>مرتفع شده</i>')).join('<br>')+'</td>'
-        +(i===0?mCell:'')
-        +'<td class="acc">'+(accs.length?accs.map(a=>escapeHtml(a.by)+(a.at?'<br>'+faDigits(a.at):'')).join('<br>'):'—')+'</td></tr>';
+        +'<td>'+escapeHtml(String(d.desc||'').slice(0,70))+'<small>'+escapeHtml(d.fund?d.fund.title:'')+(d.project?(d.fund?' • ':'')+escapeHtml(d.project):'')+'</small></td>'
+        +'<td data-num="1" class="num">'+faGroup(d.amount)+'</td>'
+        +'<td>'+d.items.map(it=>(it.isFail?'عدم انطباق':'هشدار')+' — '+escapeHtml(it.ref)+(it.live?'':'<small>مرتفع شده</small>')).join('<br>')+'</td>'
+        +'<td class="acc">'+(accs.length?accs.map(a=>escapeHtml(a.by)+'<small>'+faDigits(a.at||'')+'</small>').join('<br>'):'—')+'</td></tr>';
     }).join('');
+    return head+docs;
   }).join('');
-  const refRows=ranked(sum.byRef).map(p=>'<tr><td>'+escapeHtml(p[0])+'</td><td style="text-align:left">'+faDigits(p[1])+'</td></tr>').join('');
-  const personRows=ranked(sum.byPerson).map(p=>'<tr><td>'+escapeHtml(p[0])+'</td><td style="text-align:left">'+faDigits(p[1])+'</td></tr>').join('');
-  $('printArea').innerHTML='<div class="xr-frame">'
+  const refRows=ranked(sum.byRef).map(p=>'<tr><td>'+escapeHtml(p[0])+'</td><td style="width:22%">'+faDigits(p[1])+'</td></tr>').join('');
+  const personRows=ranked(sum.byPerson).map(p=>'<tr><td>'+escapeHtml(p[0])+'</td><td style="width:22%">'+faDigits(p[1])+'</td></tr>').join('');
+  $('printArea').innerHTML='<div class="xr-frame" data-sheet="exceptions">'
     +excBrandHead(scope==='pending'?'در انتظار پذیرش / رفع':'پذیرفته‌شده با تأیید', 'آیین‌نامه تنخواه‌گردان (مصوب ۱۴۰۵/۰۸/۱۳ هیئت‌مدیره)')
     +'<div class="xr-info">'+info.map(p=>'<div><b>'+p[0]+':</b> <span class="num">'+p[1]+'</span></div>').join('')+'</div>'
-    +'<div class="xr-sum"><span>موارد: <b>'+faDigits(rows.length)+'</b></span><span>عدم انطباق: <b>'+faDigits(sum.fail)+'</b></span><span>هشدار: <b>'+faDigits(sum.warn)+'</b></span><span>سند درگیر: <b>'+faDigits(sum.records)+'</b></span><span>مرتفع‌شده: <b>'+faDigits(sum.resolved)+'</b></span></div>'
-    +'<div class="xr-title">فهرست موارد — هر فروشنده یک گروه؛ شرح مورد بدون تکرار</div><table class="xr-table"><thead><tr><th style="width:4%">ردیف</th><th style="width:13%">فروشنده</th><th style="width:11%">تاریخ / سند</th><th style="width:20%">شرح هزینه</th><th style="width:9%">تنخواه</th><th style="width:10%">مبلغ سند (ریال)</th><th style="width:11%">موارد این سند</th><th style="width:14%">شرح مورد (ستون مشترک)</th><th class="acc" style="width:8%">پذیرنده / تاریخ</th></tr></thead><tbody>'
-    +(body||'<tr><td colspan="8" style="text-align:center">موردی ثبت نشده است</td></tr>')+'</tbody></table>'
-    +'<div class="xr-title">توزیع بر اساس مرجع آیین‌نامه</div><table class="xr-table"><thead><tr><th>مرجع</th><th style="width:15%">تعداد</th></tr></thead><tbody>'+(refRows||'<tr><td colspan="2">—</td></tr>')+'</tbody></table>'
-    +(scope!=='pending'?'<div class="xr-title">توزیع بر اساس شخص مجوزدهنده</div><table class="xr-table"><thead><tr><th>نام</th><th style="width:15%">تعداد پذیرش</th></tr></thead><tbody>'+(personRows||'<tr><td colspan="2">—</td></tr>')+'</tbody></table>':'')
-    +'<div class="xr-sign"><div>تنظیم‌کننده — واحد مالی'+(S.settings.financeName?'<br>نام: '+escapeHtml(S.settings.financeName):'')+'<br>امضا: ..................</div><div>رسیدگی و تأیید — مسئول رسیدگی<br>نام: ..................<br>امضا: ..................</div><div>اطلاع و تأیید — مدیرعامل<br>نام: ..................<br>امضا: ..................</div></div>'
-    +'<div class="xr-note">این گزارش مستقل از صورت‌وضعیت و تسویه تنخواه (پیوست ۲) است و جای آن را نمی‌گیرد؛ هر ردیف یک مورد انطباق است و مبلغ سند برای هر سند یک‌بار در «سند درگیر» حساب شده است. «مرتفع شده» یعنی مورد پذیرفته‌شده در بازبینی کنونی همان سند تکرار نشده است.</div>'
+    +'<div class="xr-title">فهرست موارد به تفکیک فروشنده — هر سند یک ردیف؛ شرح موارد یک‌بار برای هر فروشنده</div>'
+    +'<table class="xr-table"><thead><tr><th style="width:5%">ردیف</th><th style="width:14%">تاریخ / شمارهٔ سند</th><th style="width:28%">شرح هزینه، تنخواه و پروژه</th><th style="width:12%">مبلغ سند (ریال)</th><th style="width:16%">مورد این سند</th><th style="width:25%">پذیرش‌دهنده و تاریخ تأیید</th></tr></thead><tbody>'
+    +(body||'<tr><td colspan="6" style="text-align:center;padding:14px">موردی ثبت نشده است</td></tr>')+'</tbody></table>'
+    +'<div class="xr-title">توزیع موارد</div><div class="xr-dist">'
+      +'<table class="xr-table"><thead><tr><th>مرجع آیین‌نامه</th><th>تعداد</th></tr></thead><tbody>'+(refRows||'<tr><td colspan="2">—</td></tr>')+'</tbody></table>'
+      +(scope!=='pending'?'<table class="xr-table"><thead><tr><th>شخص پذیرنده</th><th>تعداد</th></tr></thead><tbody>'+(personRows||'<tr><td colspan="2">—</td></tr>')+'</tbody></table>':'')
+    +'</div>'
+    +'<div class="xr-sign"><div>تنظیم‌کننده — واحد مالی'+(S.settings.financeName?'<br>نام: '+escapeHtml(S.settings.financeName):'')+'<br>امضا: ..................</div><div>رسیدگی و تأیید — مسئول رسیدگی<br>نام: ..................<br>امضا: ..................</div><div>اطلاع و تصویب — مدیرعامل<br>نام: ..................<br>امضا: ..................</div></div>'
+    +'<div class="xr-note">این گزارش مستقل از صورت‌وضعیت و تسویه تنخواه (پیوست ۲) است و جای آن را نمی‌گیرد. هر سند در گروه فروشندهٔ خودش یک ردیف دارد و شرح موارد برای هر فروشنده یک‌بار در ردیف سرگروه درج می‌شود. «مرتفع شده» یعنی مورد پذیرفته‌شده در بازبینی کنونی همان سند تکرار نشده است.</div>'
     +'</div>';
 }
+
 function printExceptions(){
   const rows=excRowsFiltered();
   if(!rows.length){ toast('موردی برای چاپ نیست.','warn'); return; }
   buildExceptionSheet(rows, S.excScope||'accepted'); setTimeout(()=>window.print(), 60);
 }
-const XR_WORD_CSS='@page WordSection1{size:210mm 297mm;margin:18mm 14mm 16mm 14mm}div.WordSection1{page:WordSection1}'
+const XR_WORD_CSS='@page WordSection1{size:210mm 297mm;margin:16mm 14mm}div.WordSection1{page:WordSection1}'
   +'body{font-family:Tahoma,Arial,sans-serif;font-size:10pt;direction:rtl;color:#000}'
+  +'tr{page-break-inside:avoid}'
   +'.xr-frame{border:2pt solid #000;padding:10pt 12pt}'
   +'.xr-head{display:flex;align-items:center;gap:10pt;border-bottom:2pt solid #000;padding-bottom:6pt;margin-bottom:8pt}'
   +'.xr-head h2{font-size:13pt;margin:0 0 2pt}.xr-head p{margin:0;font-size:9.5pt;color:#333}.xr-head img{height:44pt}'
   +'.xr-tag{border:1pt solid #000;padding:3pt 8pt;font-size:9.5pt;font-weight:700;white-space:nowrap}'
-  +'.xr-info{font-size:9.5pt;margin-bottom:8pt}.xr-info div{margin:0 0 2pt}'
-  +'.xr-sum{font-size:9.5pt;margin-bottom:8pt}.xr-sum span{margin-inline-end:14pt}'
-  +'.xr-title{font-size:11pt;font-weight:700;margin:8pt 0 4pt}'
-  +'.xr-table{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:8pt}'
-  +'.xr-table th,.xr-table td{border:1pt solid #444;padding:3pt 5pt;text-align:right;vertical-align:top}.xr-table th{background:#e4e4e4}.xr-table td.acc{background:#f3f3f3}'
-  +'.xr-sign{margin-top:12pt;font-size:10pt}.xr-sign div{border-top:1pt solid #000;padding-top:3pt;margin-bottom:16pt;min-height:40pt}'
+  +'.xr-info{font-size:9.5pt;margin-bottom:8pt;background:#f4f4f4;padding:5pt 7pt}.xr-info div{margin:0 0 2pt}'
+  +'.xr-title{font-size:11pt;font-weight:700;margin:8pt 0 4pt;page-break-after:avoid}'
+  +'.xr-table{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:6pt}'
+  +'.xr-table th,.xr-table td{border:1pt solid #555;padding:3pt 5pt;text-align:right;vertical-align:top}.xr-table th{background:#e4e4e4}'
+  +'.xr-table td small{font-size:8pt;color:#333;display:block}'
+  +'.xr-grp td{background:#efeadf;padding:5pt 6pt;page-break-after:avoid}.xr-grp .gv{font-size:10pt;font-weight:700}.xr-grp .gv span{font-weight:400;font-size:9pt;color:#333}.xr-grp .gm{font-size:8.5pt;line-height:1.5}.xr-grp .gm b{font-weight:700}'
+  +'.xr-cont td{font-size:8.5pt;font-style:italic}'
+  +'.xr-dist{margin-bottom:6pt}'
+  +'.xr-sign{margin-top:12pt;font-size:10pt}.xr-sign div{border-top:1pt solid #000;padding-top:3pt;margin-bottom:16pt;min-height:40pt;page-break-inside:avoid}'
   +'.xr-note{font-size:9.5pt;color:#333;border:1pt dashed #666;padding:5pt 8pt;margin-top:10pt}';
 function exportException(kind){
   const rows=excRowsFiltered(), scope=S.excScope||'accepted';
@@ -3828,7 +3957,9 @@ function exportException(kind){
       out+='<tr>';
       tr.querySelectorAll('td').forEach((td,ix)=>{
         const s=td.textContent.replace(/\u00a0/g,' ').trim();
-        if(td.dataset.num==='1'&&isNum(s)){ const n=Number(en(s).replace(/[٬,\s]| ریال/g,'')); out+=isFinite(n)?('<td style="mso-number-format:0">'+n+'</td>'):('<td>'+escapeHtml(s)+'</td>'); }
+        const span=td.colSpan>1?' colspan="'+td.colSpan+'"':'';
+        if(td.dataset.num==='1'&&isNum(s)){ const n=Number(en(s).replace(/[٬,\s]| ریال/g,'')); out+=isFinite(n)?('<td'+span+' style="mso-number-format:0">'+n+'</td>'):('<td'+span+'>'+escapeHtml(s)+'</td>'); }
+        else if(td.colSpan>1){ out+='<td'+span+'>'+td.innerHTML+'</td>'; }
         else out+='<td>'+escapeHtml(s)+'</td>';
       });
       out+='</tr>';
@@ -3843,7 +3974,7 @@ async function exportExceptionPDF(fname, rows, scope){
   buildExceptionSheet(rows, scope);
   toast('در حال ساخت فایل PDF…','info');
   try{
-    await printAreaToPdf(fname+'.pdf');
+    await printAreaToPdf(fname+'.pdf', {footer:'گزارش موارد هشدار و عدم انطباق • '+excScopeText(scope)+' • تنظیم '+fmtJfa(todayJ())});
     toast('فایل PDF گزارش ساخته و دانلود شد.','ok');
   }catch(err){
     toast('ساخت PDF ناموفق بود ('+escapeHtml(err.message||String(err))+')؛ از دکمهٔ چاپ، مقصد را «Save as PDF» انتخاب کنید.','warn',6000);
