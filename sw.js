@@ -1,5 +1,5 @@
 /* سامانه تنخواه‌گردان آتریاد — سرویس‌ورکر نصب و کار بدون شبکه */
-const VERSION = 'atteriad-v2-2';
+const VERSION = 'atteriad-v2-3';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 self.addEventListener('install', e => {
@@ -12,10 +12,13 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
+  const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+  const isPart = url.pathname.includes('/parts/');
+  /* صفحه و بخش‌های برنامه: اول شبکه، در نبود شبکه از حافظه (به‌روز ماندن نسخه) */
+  if (isNav || isPart) {
     e.respondWith(fetch(req).then(res => {
-      const cp = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', cp)); return res;
-    }).catch(() => caches.match('./index.html')));
+      const cp = res.clone(); caches.open(VERSION).then(c => c.put(req, cp)); return res;
+    }).catch(() => caches.match(req).then(h => h || caches.match('./index.html'))));
     return;
   }
   e.respondWith(caches.match(req).then(hit => {
