@@ -10,7 +10,9 @@ cd /home/z/my-project
 
 ENVF="upload/گیت.env"
 TOKEN="${GITLAB_TOKEN:-}"
-[ -z "$TOKEN" ] && [ -f "$ENVF" ] && TOKEN=$(tr -d '\r' < "$ENVF" | grep -m1 '^GITLAB_TOKEN=' | cut -d= -f2- || true)
+for ENVF in "upload/گیت.env" "scripts/attic/gitlab.env"; do
+  [ -z "$TOKEN" ] && [ -f "$ENVF" ] && TOKEN=$(tr -d '\r' < "$ENVF" | grep -m1 '^GITLAB_TOKEN=' | cut -d= -f2- || true)
+done
 
 GITLAB_URL="${GITLAB_URL:-https://git.ateriad.ir}"
 PROJECT="${GITLAB_PROJECT:-accounting/capitalist}"
