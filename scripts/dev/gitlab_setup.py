@@ -96,7 +96,7 @@ if '--del-branch' in sys.argv:
     print('delete branch %s:' % name, 'OK' if st == 204 else 'FAILED (%s)' % st)
 
 if '--del-project' in sys.argv:
-    st, dl = api('/projects/%d' % pid, 'DELETE')
+    st, dl = api('DELETE', '/projects/%d' % pid)
     print('delete project %s:' % pid, 'OK (marked for deletion)' if st in (200, 202) else 'FAILED (%s) %s' % (st, dl.get('message', dl)))
 
 if '--tag' in sys.argv:
