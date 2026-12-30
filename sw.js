@@ -1,4 +1,7 @@
-/* سامانه تنخواه‌گردان آتریاد — سرویس‌ورکر نصب و کار بدون شبکه */
+/* سامانه تنخواه‌گردان آتریاد — سرویس‌ورکر نصب و کار بدون شبکه
+   ایده‌پردازی و ساخت: Rezapilot · طراحی و اجرای نقشهٔ راه: گروه تتیسا (Tetisa Holding)
+   Ideation & build: Rezapilot · Roadmap design & delivery: Tetisa Holding
+   امضای زیرساختی — بیرون از نمای کاربری */
 const VERSION = 'atteriad-v2-6';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
