@@ -95,6 +95,10 @@ if '--del-branch' in sys.argv:
     st, _ = api('DELETE', '/projects/%d/repository/branches/%s' % (pid, urllib.parse.quote(name, safe='')))
     print('delete branch %s:' % name, 'OK' if st == 204 else 'FAILED (%s)' % st)
 
+if '--del-project' in sys.argv:
+    st, dl = api('/projects/%d' % pid, 'DELETE')
+    print('delete project %s:' % pid, 'OK (marked for deletion)' if st in (200, 202) else 'FAILED (%s) %s' % (st, dl.get('message', dl)))
+
 if '--tag' in sys.argv:
     tag = 'v3.0.0'
     st, tg = api('POST', '/projects/%d/repository/tags' % pid, {'tag_name': tag, 'ref': 'main'})
