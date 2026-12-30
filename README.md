@@ -63,6 +63,7 @@ npm test            # ۱۰ آزمون API
 | [docs/API.md](docs/API.md) | مرجع کامل API و قرارداد همگام‌سازی |
 | [database/SCHEMA.md](database/SCHEMA.md) · [ERD.md](database/ERD.md) | شِما و روابط جداول |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | اجرا، Docker، پروکسی، systemd، پشتیبان‌گیری |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | برگهٔ تحویل به کارشناس استقرار (چک‌لیست عملیاتی) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | فرایند شاخه + Merge Request |
 | [SECURITY.md](SECURITY.md) | سیاست امنیت و حریم خصوصی |
 | [CHANGELOG.md](CHANGELOG.md) | تاریخچهٔ نسخه‌ها |

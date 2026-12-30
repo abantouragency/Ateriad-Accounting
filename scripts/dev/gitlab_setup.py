@@ -65,6 +65,30 @@ if pid:
     else:
         print('branches: ERR %s' % st)
 
+if '--create-main' in sys.argv:
+    src = 'initial-import'
+    i = sys.argv.index('--create-main')
+    if len(sys.argv) > i + 1 and not sys.argv[i + 1].startswith('--'):
+        src = sys.argv[i + 1]
+    st, br = api('POST', '/projects/%d/repository/branches' % pid, {'branch': 'main', 'ref': src})
+    print('create main from', src + ':', 'OK' if st in (200, 201) else 'FAILED (%d) %s' % (st, br.get('message', br)))
+
+if '--mr' in sys.argv:
+    src = 'initial-import'
+    i = sys.argv.index('--mr')
+    if len(sys.argv) > i + 1 and not sys.argv[i + 1].startswith('--'):
+        src = sys.argv[i + 1]
+    st, mr = api('POST', '/projects/%d/merge_requests' % pid,
+                 {'source_branch': src, 'target_branch': 'main', 'title': 'راه‌اندازی اولیه — پلتفرم ۳٫۰٫۰',
+                  'remove_source_branch': True})
+    print('MR:', 'OK ' + (mr.get('web_url') or '') if st in (200, 201) else 'FAILED (%d) %s' % (st, mr.get('message', mr)))
+
+if '--del-branch' in sys.argv:
+    i = sys.argv.index('--del-branch')
+    name = sys.argv[i + 1] if len(sys.argv) > i + 1 else 'initial-import'
+    st, _ = api('DELETE', '/projects/%d/repository/branches/%s' % (pid, urllib.parse.quote(name, safe='')))
+    print('delete branch %s:' % name, 'OK' if st == 204 else 'FAILED (%s)' % st)
+
 if '--tag' in sys.argv:
     tag = 'v3.0.0'
     st, tg = api('POST', '/projects/%d/repository/tags' % pid, {'tag_name': tag, 'ref': 'main'})

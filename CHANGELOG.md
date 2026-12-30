@@ -9,7 +9,7 @@
 - بک‌اند مرکزی (Express 5 + SQLite): CRUD صندوق/سند، پذیرش مورد انطباق با نام مجوزدهنده، گزارش‌های تسویه/انطباق، تلفیق پشتیبان PWA با `POST /api/sync` (همه‌یا‌هیچ، idempotent)، رد پا.
 - اسکیمای داده با مایگریشن نسخه‌ای و مستندات (SCHEMA/ERD).
 - CI گیت‌لب (`backend-tests`، `frontend-gate`) روی هر MR و main؛ قالب MR و فرایند شاخه + MR.
-- مستندات: معماری، API، استقرار، امنیت، همکاری؛ Dockerfile و docker-compose.
+- مستندات: معماری، API، استقرار، امنیت، همکاری؛ Dockerfile و docker-compose؛ سند تحویل به کارشناس استقرار (`docs/HANDOFF.md`).
 - دروازهٔ ساختار Node (`scripts/check_structure.js`) برای CI بدون پایتون.
 
 ### بدون تغییر
