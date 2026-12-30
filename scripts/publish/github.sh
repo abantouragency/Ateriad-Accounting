@@ -43,7 +43,7 @@ done
 # بک‌اند (بدون node_modules و data) + دیتابیس + مستندات + آزمون‌ها + ابزار
 while IFS= read -r f; do add "$f" "$f"; done < <(
   find backend database docs tests \
-       scripts/check_v2.py scripts/check_structure.js scripts/publish \
+       scripts/check_v2.py scripts/check_structure.js scripts/render_report.py scripts/publish scripts/dev \
        -type f ! -path 'backend/node_modules/*' ! -path 'backend/data/*' | sort
 )
 
