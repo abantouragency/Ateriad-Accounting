@@ -1,9 +1,31 @@
-skills/
+# --- وابستگی‌ها و builds
 node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# --- اسرار و محیط
 .env
-tool-results/
+.env.*
+!.env.example
+
+# --- داده‌های اجرایی (دیتابیس محلی و WAL)
+backend/data/*
+!backend/data/.gitkeep
+
+# ---Artifacts محلی و ابزار توسعه
+scripts/attic/
+scripts/js/
+playwright-report/
+test-results/
+download/
 upload/
+skills/
+tool-results/
 ghsync/
 .zcode-site/
 site/
-download/
+
+# --- سیستم‌عامل
+.DS_Store
+Thumbs.db

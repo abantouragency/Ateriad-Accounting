@@ -1,7 +1,7 @@
 /* تست واحد سامانه تنخواه نسخه ۲ — تقویم، پارسر، موتور انطباق (با مرحله)، تسویه و مشتقات ذخیره‌سازی */
 const fs = require('fs');
 const vm = require('vm');
-const DIR = '/home/z/my-project/scripts/js/v2/';
+const DIR = require('node:path').join(__dirname, '..', '..', 'scripts', 'js', 'v2') + require('node:path').sep;
 vm.runInThisContext(fs.readFileSync(DIR + 'core-js.js', 'utf8'), {filename: 'core-js.js'});
 /* store-js در سطح بالا فقط ثابت و تابع تعریف می‌کند (بدون DOM) */
 global.localStorage = { _d: {}, getItem(k) { return this._d[k] ?? null; }, setItem(k, v) { this._d[k] = String(v); }, removeItem(k) { delete this._d[k]; } };

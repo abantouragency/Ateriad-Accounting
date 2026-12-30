@@ -2,7 +2,7 @@
 """v2: extract inline <script> blocks, syntax-check with node, lint icon names and duplicate functions."""
 import re, pathlib, subprocess, sys, collections
 
-HTML = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/home/z/my-project/index.html')
+HTML = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '/home/z/my-project/frontend/index.html')
 OUT = pathlib.Path('/home/z/my-project/scripts/js/v2')
 OUT.mkdir(parents=True, exist_ok=True)
 IDS = ['bootguard-js', 'core-js', 'store-js', 'ui1-js', 'ui2-js', 'ui3-js', 'ui4-js', 'ui5-js', 'fx-js']

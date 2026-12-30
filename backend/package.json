@@ -1,0 +1,19 @@
+{
+  "name": "capitalist-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "بک‌اند مرکزی سامانهٔ تنخواه‌گردان آتریاد — ثبت متمرکز اسناد، تلفیق پشتیبان PWA و گزارش‌های سازمانی",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

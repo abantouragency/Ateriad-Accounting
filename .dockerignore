@@ -1,0 +1,13 @@
+# زمینهٔ ساخت Image: فقط بک‌اند و مایگریشن‌ها
+**/node_modules
+backend/data
+backend/tests
+download
+upload
+skills
+tool-results
+scripts
+tests
+docs
+frontend
+.git

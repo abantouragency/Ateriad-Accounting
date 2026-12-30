@@ -1,0 +1,16 @@
+# توسعهٔ محلی بک‌اند — در محیط عملیاتی پشت پروکسی معکوس با TLS (docs/DEPLOYMENT.md)
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      DB_PATH: /data/capitalist.db
+      API_KEY: ${API_KEY:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./backend/data:/data
+    restart: unless-stopped

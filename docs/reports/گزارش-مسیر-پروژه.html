@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>از ایده تا سامانهٔ عملیاتی — گزارش مسیر پروژهٔ تنخواه‌گردان آتریاد</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" media="print" onload="this.media='all'">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+    color: #1B2A2E; background: #fff;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { width: 210mm; min-height: 296mm; margin: 0 auto; padding: 10mm 13mm 7mm; display: flex; flex-direction: column; }
+  /* ---------- سربرگ ---------- */
+  .kicker { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2.5pt solid #0B3B37; padding-bottom: 3mm; }
+  .kicker b { font-size: 9.5pt; color: #0B3B37; letter-spacing: .02em; }
+  .kicker span { font-size: 8.5pt; color: #5B6C71; }
+  /* ---------- تیتر ---------- */
+  .head { margin: 4mm 0 0; }
+  .head .tag { font-size: 9pt; color: #8F5A12; font-weight: 700; letter-spacing: .06em; }
+  h1 { font-size: 21.5pt; line-height: 1.3; margin: 2mm 0 0; font-weight: 900; color: #0B3B37; }
+  h1 em { font-style: normal; color: #C4873A; }
+  .sub { font-size: 10.5pt; color: #44565B; margin-top: 2.2mm; }
+  .lede { margin-top: 3.2mm; font-size: 9.6pt; line-height: 1.8; color: #33474C; border-right: 3pt solid #C4873A; padding-right: 4mm; }
+  /* ---------- خط زمان ---------- */
+  .tl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 4mm 0 0; }
+  .tl .st { border-top: 2.5pt solid #0B3B37; padding-top: 2.2mm; }
+  .tl .st:nth-child(2) { border-top-color: #3E7C74; }
+  .tl .st:nth-child(3) { border-top-color: #C4873A; }
+  .tl .st:nth-child(4) { border-top-color: #8F5A12; }
+  .tl .d { font-size: 8.6pt; font-weight: 800; color: #8F5A12; }
+  .tl .t { font-size: 9.2pt; font-weight: 800; color: #0B3B37; margin-top: .8mm; line-height: 1.5; }
+  .tl .x { font-size: 8.2pt; color: #5B6C71; margin-top: .8mm; line-height: 1.6; }
+  /* ---------- بدنه ---------- */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
+  section { break-inside: avoid; }
+  section h2 { font-size: 11pt; margin: 0 0 1.6mm; color: #0B3B37; font-weight: 900; }
+  section h2::before { content: ''; display: inline-block; width: 5mm; height: 1.4mm; background: #C4873A; margin-left: 2mm; vertical-align: .35em; }
+  section p { margin: 0; font-size: 9.1pt; line-height: 1.76; color: #33474C; text-align: justify; }
+  section + section { margin-top: 3.2mm; }
+  /* ---------- نوار آمار ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 4mm; background: #F4F1EA; border: .6pt solid #D6CEC0; padding: 2.8mm 4mm; }
+  .stats .s { text-align: center; }
+  .stats .n { font-size: 14.5pt; font-weight: 900; color: #0B3B37; line-height: 1.2; }
+  .stats .l { font-size: 8.2pt; color: #5B6C71; margin-top: .9mm; }
+  /* ---------- جمع‌بندی ---------- */
+  .close { margin-top: 3.2mm; font-size: 9.4pt; line-height: 1.8; color: #0B3B37; font-weight: 700; text-align: center; }
+  .close small { display: block; font-weight: 400; color: #5B6C71; font-size: 8.4pt; margin-top: 1.2mm; }
+  .foot { margin-top: auto; padding-top: 4mm; border-top: .6pt solid #D6CEC0; display: flex; justify-content: space-between; font-size: 8pt; color: #5B6C71; }
+  @media screen { body { background: #E9E5DC; padding: 8mm 0; } .page { box-shadow: 0 14px 44px -18px rgba(8,45,42,.35); } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker"><b>شرکت کسب‌وکارهای تصویری آتریاد · گزارش مدیریتی</b><span>دی ۱۴۰۵ · یک صفحه</span></div>
+
+  <div class="head">
+    <div class="tag">از ایده تا سامانهٔ عملیاتی</div>
+    <h1>تنخواه‌گردان آتریاد؛ مسیری که از یک سؤال ساده شروع شد و به یک رویهٔ روزمره رسید</h1>
+    <div class="sub">روایت کوتاه شکل‌گیری، استوارسازی و بهره‌برداری سامانهٔ تنخواه‌گردان — پاییز ۱۴۰۵ تا امروز</div>
+    <div class="lede">هر سامانه‌ای از یک سؤال ساده آغاز می‌شود: چرا رسیدگی به هزینه‌های تنخواه باید کاغذی، پراکنده و ردپانگیر باشد؟ این برگه، مسیر کوتاه اما پرکارِ تبدیل آن سؤال به یک ابزار روزمره را مرور می‌کند؛ مسیری که با تدوین یک آیین‌نامهٔ روشن شروع شد و امروز به سامانه‌ای می‌رسد که حتی بدون اینترنت هم کار می‌کند.</div>
+  </div>
+
+  <div class="tl">
+    <div class="st"><div class="d">آبان ۱۴۰۵</div><div class="t">شکل‌گیری ایده و تدوین آیین‌نامه</div><div class="x">مصوبه ۱۴۰۵/۰۸/۱۳؛ ده ماده و پنج پیوست به‌مثابهٔ نقشهٔ راه</div></div>
+    <div class="st"><div class="d">آذر ۱۴۰۵</div><div class="t">نخستین فرم هوشمند</div><div class="x">ثبت هزینهٔ قاعده‌مند در یک صفحه؛ آزمون ایده در عمل</div></div>
+    <div class="st"><div class="d">آذر–دی ۱۴۰۵</div><div class="t">سامانهٔ یکپارچهٔ نسخهٔ ۲</div><div class="x">موتور انطباق، کاربرگ، تسویه و گزارش مستقل هشدار/عدم انطباق</div></div>
+    <div class="st"><div class="d">دی ۱۴۰۵</div><div class="t">بهره‌برداری عملیاتی</div><div class="x">استفادهٔ روزمره، نصب PWA، و آماده‌سازی زیرساخت سازمانی</div></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <section>
+        <h2>نقطهٔ شروع: یک درد روشن</h2>
+        <p>پاییز ۱۴۰۵، رسیدگی هزینه‌های تنخواه میان کاغذ، پیام‌رسان و حافظهٔ افراد پخش بود: تأخیر در تحویل سند، ابهام در سقف‌ها و مهلت‌ها، و سندی که مسیر تأییدش پیدا نمی‌شد. جمع‌بندی آن روزها ساده اما تعیین‌کننده بود: راه‌حل باید از «قاعده» شروع می‌شد، نه از ابزار؛ ابزار بدون قاعده فقط کاغذ را دیجیتال می‌کند.</p>
+      </section>
+      <section>
+        <h2>قاعده پیش از ابزار</h2>
+        <p>۱۳ آبان ۱۴۰۵ آیین‌نامهٔ تنخواه‌گردان مصوب شد؛ زبانی مشترک از سقف‌ها، مهلت‌ها، مستندات و مسئولیت‌ها که از آن پس هر تصمیم سامانه به آن ارجاع می‌دهد. ده ماده و پنج پیوست، نقشهٔ راهی شد که کد به آن متعهد است — و همین، میزان اطمینان امروز را می‌سازد: هر هشدار سامانه، خاستگاهی نوشته‌شده در آیین‌نامه دارد.</p>
+      </section>
+      <section>
+        <h2>از فرم هوشمند تا سامانهٔ یکپارچه</h2>
+        <p>نخستین گام، فرم تک‌صفحه‌ای هوشمند بود که ثبت هزینه را قاعده‌مند کرد. تجربهٔ کاربردی نشان داد سنجش انطباق در لحظه ارزشمند است؛ پس نسخهٔ ۲ متولد شد: ثبت چهارمرحله‌ای، کاربرگ، تسویه و مغایرت‌گیری، گزارش ماهانه، و رویکردی که ثبت را متوقف نمی‌کند — هر مورد، یا رفع می‌شود یا با نام مجوزدهنده پذیرش و رد پا می‌گیرد.</p>
+      </section>
+    </div>
+    <div>
+      <section>
+        <h2>بلوغِ گزارش‌گر</h2>
+        <p>دی ۱۴۰۵ دو گزارش مستقل کامل شد: صورت‌وضعیت تسویه (پیوست ۲) و گزارش هشدار/عدم انطباق با پذیرش‌های ثبت‌شده؛ هر دو با صفحه‌بندی واقعی و خروجی‌های رسمی Word، Excel، PDF و CSV — تا همان چیزی که در سامانه هست، با همان شکل روی میز جلسه هم بنشیند.</p>
+      </section>
+      <section>
+        <h2>امروز؛ وضعیت عملیاتی</h2>
+        <p>سامانه امروز ابزار روزمرهٔ واحد است: آفلاین و نصب‌شده روی گوشی، با بیش از ۱۷۰ آزمون خودکار که هر تغییر را پایدار می‌کنند. برای ادامهٔ مسیر، زیرساخت سازمانی آماده شده است: مرکز دادهٔ تلفیقی و مسیر همگام‌سازی پشتیبان‌ها، تا تجمیع دستگاه‌ها و گزارش‌های متمرکز در گام بعدی بدون بازنویسی ممکن باشد.</p>
+      </section>
+      <section>
+        <h2>درسِ مسیر</h2>
+        <p>سه چیز این مسیر را ممکن کرد: قاعده پیش از ابزار، پذیرش با نام به‌جای انسداد، و گزارشی که همان دادهٔ واقعی را — بدون واسطه و بازنویسی — به تصمیم می‌رساند. همین سه اصل، برای فازهای بعدی هم نقشهٔ راه است.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="s"><div class="n">۱۰+۵</div><div class="l">ماده و پیوست آیین‌نامه پیاده‌سازی‌شده</div></div>
+    <div class="s"><div class="n">۱۷۰+</div><div class="l">آزمون خودکار سبز در هر تغییر</div></div>
+    <div class="s"><div class="n">۵</div><div class="l">قالب خروجی گزارش‌های رسمی</div></div>
+    <div class="s"><div class="n">۱۰۰٪</div><div class="l">آفلاین؛ بدون وابستگی به شبکه</div></div>
+  </div>
+
+  <div class="close">آن‌چه آغازش یک سؤال ساده بود، امروز به یک رویهٔ روزمره بدل شده است؛ و همین، معیار موفقیت یک سامانه است.
+    <small>تنخواه‌گردان آتریاد · آمادهٔ فاز سازمانی: مرکز داده، همگام‌سازی و گزارش‌های متمرکز</small>
+  </div>
+
+  <div class="foot"><span>تنخواه‌گردان آتریاد · گزارش یک‌صفحه‌ای مسیر پروژه</span><span>دی ۱۴۰۵</span></div>
+</div>
+</body>
+</html>
