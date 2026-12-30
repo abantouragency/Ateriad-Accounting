@@ -2,7 +2,7 @@
 """بررسی/راه‌اندازی پروژهٔ گیت‌لب از طریق API.
 توکن از env یا فایل‌های ignored خوانده می‌شود و هرگز چاپ نمی‌شود.
 گزینه‌ها: --create (ساخت پروژه در صورت نبود)، --tag v3.0.0 (ساخت تگ روی main)، --pipeline (وضعیت خط تولید)"""
-import json, os, sys, urllib.request, urllib.parse, urllib.error
+import json, os, sys, time, urllib.request, urllib.parse, urllib.error
 
 TOKEN = os.environ.get('GITLAB_TOKEN', '').strip()
 for p in ('/home/z/my-project/upload/گیت.env', '/home/z/my-project/scripts/attic/gitlab.env'):
@@ -18,17 +18,23 @@ BASE = os.environ.get('GITLAB_URL', 'https://git.ateriad.ir')
 PROJECT = os.environ.get('GITLAB_PROJECT', 'accounting/capitalist')
 
 def api(method, path, body=None):
-    req = urllib.request.Request(BASE + '/api/v4' + path, method=method,
-        headers={'PRIVATE-TOKEN': TOKEN, 'Content-Type': 'application/json'},
-        data=json.dumps(body).encode() if body is not None else None)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return r.status, json.loads(r.read() or b'{}')
-    except urllib.error.HTTPError as e:
+    last = None
+    for attempt in range(4):
+        req = urllib.request.Request(BASE + '/api/v4' + path, method=method,
+            headers={'PRIVATE-TOKEN': TOKEN, 'Content-Type': 'application/json'},
+            data=json.dumps(body).encode() if body is not None else None)
         try:
-            return e.code, json.loads(e.read() or b'{}')
-        except Exception:
-            return e.code, {}
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return r.status, json.loads(r.read() or b'{}')
+        except urllib.error.HTTPError as e:
+            try:
+                return e.code, json.loads(e.read() or b'{}')
+            except Exception:
+                return e.code, {}
+        except Exception as e:
+            last = e; time.sleep(2 + attempt * 2)
+    print('NET-FAIL', method, path, '→', type(last).__name__)
+    return 0, {}
 
 st, user = api('GET', '/user')
 print('auth:', 'OK' if st == 200 else 'FAILED (%d)' % st)
